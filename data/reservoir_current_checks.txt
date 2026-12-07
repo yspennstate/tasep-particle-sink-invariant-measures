@@ -1,0 +1,3 @@
+Stationary systems solved exactly: 50.
+Matched-reservoir current comparisons: 100, all passed.
+Every internal bond matched its side's endpoint flux; sink balance was exact.

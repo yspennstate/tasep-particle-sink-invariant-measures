@@ -1,0 +1,6 @@
+kappa=1/3 radius=4 leading_checks=30 cubic_pair_checks=10 pair_cubic=-4206537/8028160 current_cubic=4206537/32112640
+kappa=1/3 radius=6 leading_checks=30 cubic_pair_checks=10 pair_cubic=-4206537/8028160 current_cubic=4206537/32112640
+kappa=1 radius=4 leading_checks=30 cubic_pair_checks=10 pair_cubic=-5705/18432 current_cubic=5705/36864
+kappa=1 radius=6 leading_checks=30 cubic_pair_checks=10 pair_cubic=-5705/18432 current_cubic=5705/36864
+kappa=4 radius=4 leading_checks=30 cubic_pair_checks=10 pair_cubic=-75247/1575000 current_cubic=75247/1968750
+kappa=4 radius=6 leading_checks=30 cubic_pair_checks=10 pair_cubic=-75247/1575000 current_cubic=75247/1968750

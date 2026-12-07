@@ -1,0 +1,5 @@
+Pair transitions, including sink: 114688.
+Positive boundary changes satisfying short-pair/empty-gap test: 1920.
+Four-marker interior sorts reducing alternations by two: 1932.
+Ordered triple transitions satisfying both reflected count bounds: 51030.
+Tagged discrepancy and homogeneous reference comparisons: 88320.

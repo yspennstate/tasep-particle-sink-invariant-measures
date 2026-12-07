@@ -1,0 +1,878 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[Invariant measures of TASEP with a particle sink]{Invariant measures of full-line TASEP with a particle sink at the origin}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We classify all invariant probability measures of the unit-rate totally asymmetric simple exclusion process (TASEP) on $\Z$ with particle removal at site~$0$ at rate $\kappa>0$. Every stationary measure has individual-translate local limits at $\pm\infty$ that are unique Bernoulli mixtures. With $f(r)=r(1-r)$, letting $s(a)$ be the downstream density of the descending limit $\mu_a$ from Bernoulli$(a)$ ($0<a\le 1/2$), $b_c=1-s(1/2)$, and $A(b)$ the upstream density of the descending limit $\lambda_b$ from Bernoulli$(b)$ ($b_c<b\le 1$), the extremal laws are the empty state, the absorbing up-steps starting at $m\ge 1$, the families $\mu_a$ and $\lambda_b$, and a unique law $\theta_{a,b}$ for each $(a,b)$ with $b_c<b\le 1$, $0<a<1-A(b)$, and $f(b)<f(s(a))$. The qualitative phase structure of the corresponding finite open chain had been predicted by mean-field and domain-wall arguments; the classification here is exact. We also prove strict monotonicity of $s$, uniqueness of $\mu_{1/2}$ as current maximizer, finite-volume reservoir selection, uniform upstream decay, and arbitrary-order dilute expansions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Consider the totally asymmetric simple exclusion process (TASEP) on $\Z$ with particle removal at the origin. Configurations are elements $\eta=(\eta_x)_{x\in\Z}\in\{0,1\}^{\Z}$. Every nearest-neighbor bond $(x,x+1)$ carries an independent rate-$1$ Poisson clock; when the clock rings, a particle at $x$ jumps to $x+1$ if site $x+1$ is vacant. Independently, a rate-$\kappa$ Poisson clock at site $0$ removes the particle at $0$ whenever $\eta_0=1$, where $\kappa>0$ is a fixed parameter. For any cylinder function $F\colon\{0,1\}^{\Z}\to\R$, the formal Markov generator is
+\begin{equation}\label{eq:generator}
+ (\mathcal{L}F)(\eta)
+ = \sum_{x\in\Z} \eta_x(1-\eta_{x+1})\big(F(\eta^{x,x+1})-F(\eta)\big)
+ + \kappa\,\eta_0\big(F(\eta^{0,-})-F(\eta)\big),
+\end{equation}
+where $\eta^{x,x+1}$ moves the particle from $x$ to $x+1$ and $\eta^{0,-}$ sets the occupation at $0$ to $0$. Because the jump range is finite and all rates are bounded, cylinder functions form a core for the Feller semigroup $(S_t)_{t\ge 0}$ constructed via the standard Harris graphical representation. Write $\nu_r$ for the homogeneous Bernoulli product measure on $\{0,1\}^{\Z}$ of density $r\in[0,1]$, set $f(r)=r(1-r)$, and for a stationary probability measure $\mu$ let
+\[
+ j_x(\mu) = \E_\mu\big[\eta_x(1-\eta_{x+1})\big] \qquad (x\in\Z).
+\]
+
+The problem of characterizing the invariant measures of TASEP on $\Z$ with a particle removal mechanism at site $0$ was raised as Problem~S2 in the 2025 AIM workshop report \emph{All roads to the KPZ universality class}~\cite{AIM25}, where an attempt to apply the matrix-product ansatz did not yield a telescoping algebraic structure. Several closely related models have been studied in the literature:
+\begin{itemize}
+ \item For homogeneous TASEP ($\kappa=0$), Liggett~\cite{Lig76} proved that the extremal invariant measures are the product measures $\nu_r$ ($0\le r\le 1$) together with the blocking measures supported on configurations with finitely many holes to the right and finitely many particles to the left (which for TASEP reduce to the absorbing up-steps).
+ \item When the right half-line $x\ge 1$ is completely filled, particles cannot cross $(0,1)$ and the left half-line $x\le 0$ evolves autonomously as half-line TASEP with exit rate $\kappa$ at $0$. After reflection and particle-hole exchange, this becomes half-line TASEP with entry rate $\kappa$, whose invariant measures and ergodic behavior were classified by Liggett~\cite{Lig75} (see also Sonigo~\cite[Theorem~1.1]{Son09} for an explicit statement). Thus the zero-outgoing-current sector ($b=1$) in our classification reduces to Liggett's half-line theorem.
+ \item For a localized conservative defect, the slow bond, Sepp\"al\"ainen~\cite{Sep01} proved the hydrodynamic limit, in which the macroscopic flux through the defect is an implicitly defined constant strictly larger than the slow rate; Basu, Sidoravicius and Sly~\cite{BSS14} proved that the current is reduced for every slowdown, Sarkar, Sly and Zhang~\cite{SSZ24} showed that the transition is of infinite order, and Basu, Sarkar and Sly~\cite{BSS17} studied the invariant measures. A classification of the invariant measures of TASEP with a slow bond is open. Because particle number is conserved across a slow bond, the left and right currents are forced to be equal, whereas a sink decouples the upstream and downstream currents through $J_- - J_+ = \kappa\E\eta_0$.
+ \item For non-conservative dynamics at the origin, Erignoux, Simon, and Zhao~\cite{ESZ23} proved the hydrodynamic limit with a flux boundary condition for asymmetric attractive zero-range processes with particle destruction at the origin, without classifying invariant measures. Bahadoran proved hydrodynamic limits for driven conservative systems with blockages~\cite{Bah04} and with open boundaries~\cite{Bah12}. On finite open chains, detachment of particles at the middle site was studied by Mirin and Kolomeisky~\cite{MK03}, and single-site detachment and attachment by Fokker--Planck methods~\cite{MH06} and by mean-field theory with simulations by Jindal, Kolomeisky and Gupta~\cite{JKG21}. In the limit of pure detachment the phase table of~\cite[Table~II]{JKG21} lists the phases low/low, maximal-current/low, low/high and maximal-current/high, with high/high possible only for a detachment rate at most $1/2$; this is the qualitative structure of Theorems~\ref{thm:classification} and~\ref{thm:reservoirs}, and the selection rule there has the form predicted by the extremal-current principle and domain-wall theory~\cite{Kru91,PS99,KSKS98}. These are heuristic arguments; the contribution of the present paper is the exact classification of the invariant measures on $\Z$.
+\end{itemize}
+
+In the present paper we give a complete classification of all invariant probability measures of the killed full-line process~\eqref{eq:generator} for every $\kappa>0$, establish strict monotonicity of the canonical transmission curve and uniqueness of the current maximizer, determine the infinite-volume limits of finite open chains with boundary reservoirs, and obtain quantitative upstream decay and arbitrary-order dilute expansions in the low-density family.
+
+For any $a\in(0,1/2]$, starting the killed process from $\nu_a$ produces stochastically decreasing marginals whose weak limit $\mu_a$ is the greatest stationary law dominated by $\nu_a$. We show that $\mu_a$ has pure Bernoulli$(a)$ upstream translates, incoming current $J_-(\mu_a)=f(a)$, and pure Bernoulli$(s(a))$ downstream translates with $0<s(a)<a$ and outgoing current $J_+(\mu_a)=f(s(a))$. Set
+\[
+ s_* = s(1/2), \qquad b_c = 1 - s_*, \qquad C = f(s_*) = f(b_c).
+\]
+Similarly, for $b\in[1/2,1]$, starting the killed process from $\nu_b$ yields a stochastically decreasing weak limit $\lambda_b$, the greatest stationary law dominated by $\nu_b$. We show that $\lambda_b=\mu_{1/2}$ for $1/2\le b\le b_c$, whereas for $b_c<b\le 1$, $\lambda_b$ has pure Bernoulli$(b)$ downstream translates and pure Bernoulli$(A(b))$ upstream translates, where $A(b)\in[1/2,1]$ is the larger root of $f(A)=J_-(\lambda_b)$.
+
+For $m\in\Z$, let $\delta^{\mathrm{step}}_m$ denote the point mass on the absorbing up-step configuration $\eta_x = \1_{\{x\ge m\}}$, and let $\delta_{\mathbf{0}}$ denote the point mass on the empty configuration $\eta\equiv 0$. A stationary law $\mu$ is said to have \emph{pure Bernoulli tails} $(a,b)$ if its spatial translates $\tau_x\mu$ converge weakly to $\nu_a$ as $x\to-\infty$ and to $\nu_b$ as $x\to+\infty$.
+
+\begin{theorem}[Classification of invariant measures]\label{thm:classification}
+Fix $\kappa>0$.
+\begin{enumerate}
+ \item Every stationary probability measure $\mu$ of~\eqref{eq:generator} has individual-translate local limits as $x\to-\infty$ and $x\to+\infty$ that are unique mixtures of homogeneous Bernoulli laws.
+ \item The set of extremal invariant probability measures consists precisely of:
+ \begin{itemize}
+  \item the empty law $\delta_{\mathbf{0}}$ (tails $(0,0)$) and the absorbing up-steps $\delta^{\mathrm{step}}_m$ for $m\ge 1$ (tails $(0,1)$);
+  \item the low-input family $\mu_a$ with pure tails $(a,s(a))$ for $0<a\le 1/2$;
+  \item the high-output family $\lambda_b$ with pure tails $(A(b),b)$ for $b_c<b\le 1$;
+  \item a unique two-input law $\theta_{a,b}$ with pure tails $(a,b)$ for each pair $(a,b)$ satisfying
+  \begin{equation}\label{eq:admissible}
+   b_c < b \le 1, \qquad 0 < a < 1 - A(b), \qquad f(b) < f(s(a)).
+  \end{equation}
+ \end{itemize}
+ Every invariant probability measure is a mixture of these extremals, and every positive-input extremal is uniquely determined by its pair of tail densities.
+ \item The curve $s\colon[0,1/2]\to[0,s_*]$ (with $s(0)=0$) is continuous and strictly increasing; it is also continuous in $\kappa>0$. The curve $A\colon[b_c,1]\to[1/2,\max(1/2,1-\kappa)]$ is continuous and nondecreasing, with $A(b_c)=1/2$ and $A(1)=\max(1/2,1-\kappa)$.
+ \item Among all invariant probability measures, $\mu_{1/2}$ is the unique maximizer of the transmitted current $J_+$, with
+ \[
+  \sup_{\mu} J_+(\mu) = J_+(\mu_{1/2}) = C \le \frac{1}{4(1+\kappa)}.
+ \]
+\end{enumerate}
+\end{theorem}
+
+The admissible conditions in~\eqref{eq:admissible} match the macroscopic shock-direction heuristic at a localized defect: $a<1-A(b)$ is equivalent to $f(a)<f(A(b))$, so a shock between $a$ and $A(b)$ moves rightward into the sink, while $f(b)<f(s(a))$ means a shock between $s(a)$ and $b$ moves leftward into the sink. At $b=1$, since $A(1)=\max(1/2,1-\kappa)$, the conditions reduce for $0<\kappa<1/2$ to the single high-density state $(1-\kappa,1)$ and the low-density interval $0<a<\kappa$, and for $\kappa\ge 1/2$ to $0<a\le 1/2$, reproducing Liggett's half-line classification~\cite{Lig75,Son09}.
+
+Next, consider the finite open chain on $\{-n,\dots,n\}$ with particle injection at $-n$ at rate $\alpha\in(0,1]$ when vacant, extraction at $n$ at rate $1-b$ when occupied ($0\le b\le 1$), unit-rate interior jumps, and rate-$\kappa$ killing at $0$. For $b<1$ this finite Markov chain is irreducible; for $b=1$ the sites $1,\dots,n$ eventually fill and the remaining open chain on $\{-n,\dots,0\}$ has a unique stationary law. Denote the unique stationary law on $\{-n,\dots,n\}$ by $\pi^n_{\alpha,b}$.
+
+\begin{theorem}[Finite-volume reservoir selection]\label{thm:reservoirs}
+Fix $\kappa>0$, $\alpha\in(0,1]$, and $b\in[0,1]$. As $n\to\infty$, the finite-volume stationary laws $\pi^n_{\alpha,b}$ converge locally around the origin to a unique invariant law $\pi_{\alpha,b}$ of~\eqref{eq:generator}, given as follows:
+\begin{enumerate}
+ \item if $b\le b_c$, then $\pi_{\alpha,b} = \mu_{\min(\alpha,1/2)}$;
+ \item if $b>b_c$ and $\alpha\ge 1/2$, then $\pi_{\alpha,b} = \lambda_b$;
+ \item if $b>b_c$ and $\alpha<1/2$, set $D_- = f(A(b)) - f(\alpha)$ and $D_+ = f(b) - f(s(\alpha))$. Then $D_- > D_+$, and
+ \[
+  \pi_{\alpha,b} =
+  \begin{cases}
+   \mu_\alpha & \text{if } D_+ \ge 0,\\
+   \lambda_b & \text{if } D_- \le 0,\\
+   \theta_{\alpha,b} & \text{if } D_+ < 0 < D_-.
+  \end{cases}
+ \]
+\end{enumerate}
+In particular, every positive-input extremal invariant measure in Theorem~\ref{thm:classification} is selected as a finite-volume open-chain limit, including uniqueness on both transition surfaces $D_+=0$ and $D_-=0$.
+\end{theorem}
+
+In the canonical low-density family $\mu_\alpha$, we obtain quantitative control of the upstream boundary layer and a complete dilute asymptotic expansion. For any finite nonempty set $A\subset\Z$, write $m_\alpha(A)=\E_{\mu_\alpha}\big[\prod_{i\in A}\eta_i\big]$. (For open ASEP, the limits of the stationary measures near a boundary were determined by Yang~\cite{Yan25}.)
+
+\begin{theorem}[Upstream boundary layer and dilute expansions]\label{thm:dilute}
+Fix $\kappa>0$ and let $\mu_\alpha$ ($0<\alpha\le 1/2$) be the canonical low-density stationary law.
+\begin{enumerate}
+ \item With $C_0=2/\sqrt{\pi}$, for every $\kappa>0$, every $\alpha\in(0,1/2]$, and every finite upstream window $W\subset(-\infty,-1-m]$ ($m\ge 0$), the total variation distance between the restriction of $\mu_\alpha$ to $W$ and $\nu_\alpha|_W$ is at most $|W|\,C_0\alpha^2[4\alpha(1-\alpha)]^m/\sqrt{m+1}$.
+ \item For every finite nonempty set $A\subset\Z$ of size $k=|A|$ and every integer $q\ge k$, the moment $m_\alpha(A)$ has a unique asymptotic expansion in powers of $\alpha$ through order $\alpha^q$ as $\alpha\downarrow 0$, with remainder $O_{A,q}(\alpha^{q+1})$. Its leading term is $m_\alpha(A) = \alpha^k g(A) + O_A(\alpha^{k+1})$, where $g(A)$ is the probability that $k$ left-moving exclusion walkers started at $A$, killed collectively at rate $\kappa$ while any walker sits at $0$, all clear the origin before killing.
+ \item For the laws $\mu_\alpha$ (by Proposition~\ref{prop:mu-a}, the only stationary laws dominated by $\nu_\alpha$ with $J_-=f(\alpha)$),
+ \begin{equation}\label{eq:two-particle}
+  \E[\eta_0\eta_1] = b_\kappa \alpha^2 + o(\alpha^2), \qquad
+  b_\kappa = \frac{2+\kappa}{2(1+\kappa)^3},
+ \end{equation}
+ and
+ \begin{equation}\label{eq:current-quad}
+  J_+ = \frac{\alpha}{1+\kappa} - \frac{1+\kappa b_\kappa}{1+\kappa}\,\alpha^2 + o(\alpha^2) \qquad (\alpha\downarrow 0).
+ \end{equation}
+ At $\kappa=1$, the transmitted current satisfies
+ \begin{equation}\label{eq:current-cubic}
+  J_+(\mu_\alpha) = \frac{1}{2}\alpha - \frac{19}{32}\alpha^2 + \frac{5705}{36864}\alpha^3 + O(\alpha^4) \qquad (\alpha\downarrow 0).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Implicit characterization and open questions]\label{rem:open}
+Theorem~\ref{thm:classification} characterizes all invariant measures in terms of the two curves $s(a)$ and $A(b)$, which are defined implicitly as infinite-volume limits. As for the slow bond, where the flux through the defect is also defined only implicitly~\cite{Sep01}, no closed-form formula for $s(a)$ or $A(b)$ is known, and the matrix-product representation sought in~\cite{AIM25} remains open. Likewise, Theorem~\ref{thm:dilute}(2) establishes fixed-order asymptotic expansions as $\alpha\downarrow 0$ without asserting convergence of the resulting formal power series. We provide converging finite-time upper and lower brackets for $f(s(a))$ in Proposition~\ref{prop:brackets} and an explicit rational-arithmetic enclosure for $C=f(s(1/2))$ at $\kappa=1$ in Section~\ref{sec:numerics}.
+\end{remark}
+
+\subsection*{Organization}
+Section~\ref{sec:elementary} derives the local current balances, the zero-current sector, and all independent-coordinate invariant laws. Section~\ref{sec:comparison} develops the basic discrepancy coupling, proves individual-translate convergence to Bernoulli mixtures and the flux inequality $T_-(v)-T_+(v)\ge \kappa\max(\E\eta_0-v,0)$, and establishes the two-tail comparison theorem. Section~\ref{sec:canonical} constructs $\mu_a$, proves its pure right tail $s(a)$, establishes continuity, capacity, and finite-time brackets, and proves the fixed-upstream variational bound. Section~\ref{sec:pure} constructs $\lambda_b$ and $\theta_{a,b}$ and classifies all pure-ended stationary laws. Section~\ref{sec:exhaustion} proves the sign-change bound and exhausts all extremal invariant laws, completing Theorem~\ref{thm:classification} except for strict monotonicity of $s$, which is proved in Section~\ref{sec:strict}. Section~\ref{sec:reservoirs} proves Theorem~\ref{thm:reservoirs}, Section~\ref{sec:dilute} proves Theorem~\ref{thm:dilute}, and Section~\ref{sec:numerics} presents the eleven-site local current certificate and numerical checks.
+
+\section{Elementary balances, zero-current sector, and product laws}\label{sec:elementary}
+
+\begin{proposition}[Current balance and zero-current sector]\label{prop:zero-current}
+Let $\mu$ be any stationary probability measure of~\eqref{eq:generator}.
+\begin{enumerate}
+ \item The bond currents $j_x = \E_\mu[\eta_x(1-\eta_{x+1})]$ satisfy
+ \begin{equation}\label{eq:local-balance}
+  j_{x-1} - j_x = \kappa\1_{\{x=0\}}\E_\mu[\eta_0] \qquad (x\in\Z).
+ \end{equation}
+ Hence there exist constants $J_-(\mu), J_+(\mu)\in[0,1]$ such that $j_x = J_-(\mu)$ for $x\le -1$, $j_x = J_+(\mu)$ for $x\ge 0$, and
+ \begin{equation}\label{eq:sink-balance}
+  J_-(\mu) - J_+(\mu) = \kappa\E_\mu[\eta_0], \qquad
+  (1+\kappa)J_+(\mu) = J_-(\mu) - \kappa\E_\mu[\eta_0\eta_1].
+ \end{equation}
+ \item If $J_-(\mu)=0$, then $\mu$ is a mixture of $\delta_{\mathbf{0}}$ and $\{\delta^{\mathrm{step}}_m : m\ge 1\}$. Conversely, every such mixture is invariant.
+ \item If $J_+(\mu)=0$, then under $\mu$ the configuration $(\eta_x)_{x\ge 1}$ is almost surely nondecreasing and static under the dynamics. Conditioning on $(\eta_x)_{x\ge 1}$ decomposes $\mu$ into a zero-input component on $\{\eta_1=0\}$ and, on $\{\eta_1=1\}$, a full right half-line $\eta_x=1$ ($x\ge 1$) paired with an invariant law of ordinary TASEP on $x\le 0$ with exit rate $\kappa$ at $0$. Conversely, attaching a full right half-line to any invariant law of that open half-line process yields an invariant law of~\eqref{eq:generator}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Applying~\eqref{eq:generator} to $F(\eta)=\eta_x$ yields $\E_\mu[\mathcal{L}\eta_x] = j_{x-1}-j_x-\kappa\1_{\{x=0\}}\E_\mu[\eta_0]=0$, giving~\eqref{eq:local-balance} and the first equality in~\eqref{eq:sink-balance}. Since $J_+ = j_0 = \E_\mu[\eta_0] - \E_\mu[\eta_0\eta_1]$, substituting $\E_\mu[\eta_0] = J_+ + \E_\mu[\eta_0\eta_1]$ into $J_- - J_+ = \kappa\E_\mu[\eta_0]$ yields the second identity in~\eqref{eq:sink-balance}.
+
+If $J_-=0$, then~\eqref{eq:sink-balance} forces $\E_\mu[\eta_0]=0$ and $J_+=0$. Hence $\eta_0=0$ and $\eta_x(1-\eta_{x+1})=0$ for all $x\in\Z$ almost surely, so there are no adjacent $10$ pairs anywhere and site $0$ is vacant. Thus $\eta$ is either identically $0$ or $\1_{\{x\ge m\}}$ for some $m\ge 1$, each of which is absorbing.
+
+If $J_+=0$, then for every $x\ge 0$ the expected number of jumps across $(x,x+1)$ in any bounded time interval is $0$, so almost surely no jump occurs on $x\ge 0$ at any time. In particular $(\eta_x)_{x\ge 1}$ is nondecreasing and time-invariant. Since it takes countably many values, the conditional laws of $\mu$ given $(\eta_x)_{x\ge 1}$ are stationary. On $\{\eta_1=0\}$, the condition $j_0=0$ forces $\eta_0=0$ almost surely, so $J_- = J_+ + \kappa\E[\eta_0]=0$ on that component. On $\{\eta_1=1\}$, monotonicity forces $\eta_x=1$ for all $x\ge 1$, blocking jumps across $(0,1)$, so the process on $x\le 0$ evolves autonomously with exit rate $\kappa$ at $0$.
+\end{proof}
+
+\begin{proposition}[Independent-coordinate invariant laws]\label{prop:product}
+Let $\mu$ be a stationary probability measure of~\eqref{eq:generator} with independent coordinates $\eta_x$ of means $r_x=\E_\mu[\eta_x]$.
+\begin{enumerate}
+ \item There is no independent-coordinate invariant law with $J_+(\mu)>0$.
+ \item For $J_+(\mu)=0<J_-(\mu)$, such a law exists if and only if $0<\kappa<1$, in which case it is unique: $r_x = 1-\kappa$ for $x\le 0$ and $r_x=1$ for $x\ge 1$.
+ \item For $J_-(\mu)=0$, the independent-coordinate invariant laws are the absorbing up-steps (including $\delta_{\mathbf{0}}$) and mixtures of two adjacent absorbing up-steps (equivalently, at most one site $m\ge 1$ has $0<r_m<1$, with $r_x=0$ for $x<m$ and $r_x=1$ for $x>m$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Applying~\eqref{eq:generator} to $F(\eta)=\eta_x\eta_{x+1}$ gives
+\[
+ 0 = \E_\mu\big[\eta_{x-1}(1-\eta_x)\eta_{x+1} - \eta_x\eta_{x+1}(1-\eta_{x+2}) - \kappa\1_{\{0\in\{x,x+1\}\}}\eta_x\eta_{x+1}\big].
+\]
+Under coordinate independence, $j_y = r_y(1-r_{y+1})$, so this reads
+\[
+ 0 = j_{x-1}r_{x+1} - r_x j_{x+1} - \kappa\1_{\{0\in\{x,x+1\}\}}r_x r_{x+1}.
+\]
+Substituting $j_{x-1}=j_x+\kappa\1_{\{x=0\}}r_0$ and $j_{x+1}=j_x-\kappa\1_{\{x+1=0\}}r_0$ from~\eqref{eq:local-balance}, the killing term cancels identically in both cases $x=0$ and $x=-1$, leaving
+\begin{equation}\label{eq:indep}
+ j_x(r_{x+1}-r_x) = 0 \qquad (x\in\Z).
+\end{equation}
+If $J_+>0$, then $j_x>0$ for all $x\in\Z$, so~\eqref{eq:indep} forces $r_x\equiv r\in(0,1)$ everywhere. Then $J_- = J_+ = r(1-r)$, contradicting $J_- - J_+ = \kappa r > 0$.
+
+If $J_+=0<J_-$, then by Proposition~\ref{prop:zero-current}(3) and independence, $r_x=1$ for all $x\ge 1$. Since $j_x=J_->0$ for $x\le -1$,~\eqref{eq:indep} forces $r_x=r>0$ for all $x\le 0$. Current balance $r(1-r)=\kappa r$ yields $r=1-\kappa$, which lies in $(0,1)$ if and only if $0<\kappa<1$. Conversely, for $0<\kappa<1$, the action of the endpoint removal at $0$ on any cylinder function on $x\le 0$ has the same expectation under $\nu_{1-\kappa}$ as a unit-rate jump into an independent site of vacancy probability $\kappa$, so this product law is invariant.
+
+Finally, if $J_-=0$, then $\eta_x(1-\eta_{x+1})=0$ almost surely for all $x$. Under independence, if two sites $m_1<m_2$ both satisfy $0<r_{m_i}<1$, there would be positive probability that $\eta_{m_1}=1$ and $\eta_{m_2}=0$, forcing a $10$ pair between them. Hence at most one site $m\ge 1$ has $r_m\in(0,1)$.
+\end{proof}
+
+\section{Discrepancy couplings, tail mixtures, and two-tail comparison}\label{sec:comparison}
+
+We use the basic graphical coupling of two exclusion configurations $(\eta_t,\xi_t)$ driven by common rate-$1$ Poisson arrow processes on every bond $(x,x+1)$. Either both processes share the same rate-$\kappa$ killing clock at site $0$ (a \emph{shared-sink basic coupling}), or $\eta_t$ has the rate-$\kappa$ sink while $\xi_t$ is an unkilled homogeneous TASEP (a \emph{killed-to-homogeneous basic coupling}). Both couplings preserve the componentwise partial order $\eta\le\xi$. Define the discrepancy indicators
+\[
+ U_x = \eta_x(1-\xi_x), \qquad V_x = (1-\eta_x)\xi_x \qquad (x\in\Z).
+\]
+On an ordinary arrow $(x,x+1)$, an unmatched particle moves by one site into a common vacancy $(U,00)\to(00,U)$ or backward through a common particle $(11,U)\to(U,11)$ (and analogously for $V$), or an adjacent opposite pair $(U,V)$ or $(V,U)$ annihilates at rate~$1$. Neither $U$ nor $V$ is ever created by an ordinary arrow. Under a shared sink, a killing mark at $0$ deletes any $U$ or $V$ at $0$ and creates neither; under a killed-to-homogeneous coupling, a killing mark at $0$ deletes a $U$ at $0$ and may convert a common particle $11$ into $V$, so $U$ is still never created.
+
+\begin{lemma}[No coexistence and discrepancy transport]\label{lem:transport}
+\leavevmode
+\begin{enumerate}
+ \item In any translation-invariant stationary basic coupling of two homogeneous TASEPs, opposite discrepancies cannot coexist: $\Pb(\exists\,x,y\in\Z : U_x=1,\,V_y=1)=0$.
+ \item Let $(\eta,\xi)$ be a stationary shared-sink basic coupling of two killed processes such that $\Pb(U_0=1)=0$ and $\Pb(\exists\,x,y : U_x=1,\,V_y=1)=0$. Assume that almost surely $\xi$ has infinitely many particles on $(-\infty,0]$. Then $U_x=0$ almost surely for all $x\in\Z$, so $\eta\le\xi$ almost surely.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Apply stationarity to the expected number of $U$ discrepancies in a box $[-M,M]$. The two boundary arrows supply at most $2$ discrepancies per unit time, while each internal opposite pair annihilates at rate~$1$. By translation invariance, the per-bond annihilation rate is at most $2/(2M+1)$; sending $M\to\infty$ shows that every adjacent opposite pair has probability~$0$. If both signs occur on some finite interval $I$, freeze the boundary bonds of $I$ for one unit of time and apply repeated left-to-right sweeps of the internal arrows to sort both binary strings to the right. After sorting, all particles of each string lie on the right, so the two strings are ordered; hence at least one opposite pair must have annihilated during the sweeps. Since this finite schedule has strictly positive conditional probability given the initial state on $I$, coexistence contradicts zero stationary annihilation rate.
+
+(2) Since $U$ and $V$ cannot coexist, on the event $\{U_x=1\}$ we have $\eta\ge\xi$ everywhere. Suppose first that $x>0$ and $U_x=1$. Because $\xi$ has infinitely many particles on $(-\infty,0]$ almost surely, there is a finite $L\le 0$ such that $[L,0]$ contains at least $x$ particles of $\xi$. Over a unit time interval, suppress the killing clock at $0$, suppress arrows across $(L-1,L)$, $(x-1,x)$, and $(x,x+1)$, and prescribe finitely many arrows inside $[L,x-1]$ to pack $x$ particles of $\xi$ into sites $0,1,\dots,x-1$. Since $\eta\ge\xi$, those sites are then occupied in both configurations. Next release the arrows across $(x-1,x),(x-2,x-1),\dots,(0,1)$ in succession while keeping the boundary bonds and the sink silent; each ring moves a $\xi$-particle right and is blocked in $\eta$, transporting the $U$ discrepancy step by step from $x$ to $0$, and then keep site $0$ frozen for the remainder of the unit interval.
+
+Now suppose $x<0$ and $U_x=1$. Freeze the bonds $(x-1,x)$, $(x,x+1)$ and $(0,1)$, and drain all $\eta$-particles from $[x+1,0]$ by alternating finitely many rightward sweeps across $[x+1,0]$ with killing marks at $0$. Since $\eta\ge\xi$, both configurations are then empty on $[x+1,0]$. Suppressing the killing clock thereafter, release the arrows $(x,x+1),\dots,(-1,0)$ in order to move the $U$ discrepancy from $x$ to $0$, and freeze site $0$ until time~$1$; the bond $(x-1,x)$ stays frozen for the whole unit interval, so no particle enters $x$ from the left. (When $\eta$ is known to have infinitely many holes on $[1,\infty)$, one may equivalently clear $[x+1,0]$ without killing marks by packing holes from the right.)
+
+For each $x\in\Z$, only countably many finite schedules are needed to cover all initial states with $U_x=1$, and each schedule has strictly positive conditional probability. If $\Pb(U_x=1)>0$ for some $x\neq 0$, then at time~$1$ we would have $\Pb(U_0=1)>0$, contradicting stationarity and $\Pb(U_0=1)=0$. Thus $U_x=0$ almost surely for all $x\in\Z$.
+\end{proof}
+
+We now prove individual-translate convergence to Bernoulli mixtures and the flux inequality for arbitrary stationary laws. For a killed-to-homogeneous stationary basic coupling $(\eta,\xi)$ with $\xi\sim\nu_v$, let $Q_U(i)$ be the expected net rightward transport rate of $U$ discrepancies across bond $(i,i+1)$, counting moves only (so $(U,00)$ contributes $+1$ and $(11,U)$ contributes $-1$, while annihilations are counted as losses at the site of the $U$ discrepancy).
+
+\begin{theorem}[Tail mixtures and flux inequality]\label{thm:tail-mixtures}
+Let $\mu$ be any stationary probability measure of~\eqref{eq:generator}.
+\begin{enumerate}
+ \item As $x\to-\infty$ and $x\to+\infty$, the individual translates $\tau_x\mu$ converge weakly to unique Bernoulli mixtures $\int_{[0,1]}\nu_r\,\sigma_-(dr)$ and $\int_{[0,1]}\nu_r\,\sigma_+(dr)$, respectively.
+ \item Define, for $v\in(0,1)$,
+ \begin{equation}\label{eq:T-transform}
+  T_\pm(v) = \int_{(v,1]} \big[f(r)-f(v)\big]\,\sigma_\pm(dr)
+           = \int_v^1 f'(z)\,\sigma_\pm((z,1])\,dz.
+ \end{equation}
+ Then for every $v\in(0,1)$,
+ \begin{equation}\label{eq:flux-ineq}
+  T_-(v) - T_+(v) \ge \kappa\max\big(\E_\mu[\eta_0]-v,\,0\big).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $v\in(0,1)$ and take a stationary killed-to-homogeneous basic joining $(\eta,\xi)$ with marginals $\mu$ and $\nu_v$ (obtained by time-averaging the coupled evolution from any initial joining, using compactness and the Feller property). Since $U$ is never created, stationarity of $\E[U_i]$ gives
+\begin{equation}\label{eq:QU-balance}
+ Q_U(i-1) - Q_U(i) = a_U(i) + \kappa\1_{\{i=0\}}\Pb(\eta_0=1,\,\xi_0=0) \qquad (i\in\Z),
+\end{equation}
+where $a_U(i)\ge 0$ is the expected annihilation rate of $U$ at site $i$. Since $|Q_U(i)|\le 1$, the sequence $Q_U(i)$ is bounded and nonincreasing on $\Z$; hence the limits $L_-(v)=\lim_{i\to-\infty}Q_U(i)$ and $L_+(v)=\lim_{i\to+\infty}Q_U(i)$ exist, $\sum_{i\in\Z}a_U(i)<\infty$, and in particular $a_U(i)\to 0$ as $|i|\to\infty$.
+
+Take any sequence $x_n\to+\infty$ along which $\tau_{x_n}\mu$ converges weakly, and pass to a subsequence along which the translated joining $\tau_{x_n}(\eta,\xi)$ converges weakly to a law $\Gamma$. Since the killing site escapes to $-\infty$, $\Gamma$ is stationary for the homogeneous basic coupling, its second marginal is $\nu_v$, its expected $U$-transport across every bond equals $L_+(v)$, and every local annihilation rate is~$0$. By the finite-interval sorting argument of Lemma~\ref{lem:transport}(1), opposite discrepancies cannot coexist under $\Gamma$.
+
+We claim that the first marginal $\mu_\infty$ of $\Gamma$ cannot charge any finite absorbing up-step $\delta^{\mathrm{step}}_m$. Indeed, under $\delta^{\mathrm{step}}_m$ all sites left of $m$ are vacant and all sites from $m$ onward are occupied, whereas under $\nu_v$ ($0<v<1$) there are almost surely particles arbitrarily far left and holes arbitrarily far right. Thus both $U$ and $V$ would occur on the same configuration, contradicting no coexistence. By Liggett's classification of homogeneous invariant measures~\cite{Lig76}, $\mu_\infty$ is therefore a Bernoulli mixture $\int_{[0,1]}\nu_r\,\sigma(dr)$.
+
+Spatially Ces\`aro-averaging $\Gamma$ produces a translation-invariant stationary homogeneous joining $\overline{\Gamma}$ with the same marginals $\mu_\infty$ and $\nu_v$, the same constant $U$-transport $L_+(v)$ on every bond, and no coexistence of $U$ and $V$. Let $r\in[0,1]$ be the almost-sure spatial empirical density of $\eta$ under $\mu_\infty$. On the translation-invariant event $\{\eta\ge\xi\}$ we must have $r\ge v$, and the net $U$-transport across a bond equals the difference of the two ordinary currents, whose spatial average is $f(r)-f(v)$ almost surely; on $\{\eta\le\xi\}$ we have $r\le v$ and the $U$-transport is~$0$. Taking expectations yields
+\[
+ L_+(v) = \int_{(v,1]} [f(r)-f(v)]\,\sigma(dr) = \int_v^1 f'(z)\,\sigma((z,1])\,dz,
+\]
+where the second equality follows by integration by parts (Fubini's theorem).
+
+Fix one stationary joining $(\eta,\xi^{(v)})$ for each rational $v\in(0,1)\cap\mathbb{Q}$. For any subsequential limit $\mu_\infty=\int\nu_r\,\sigma(dr)$ of $\tau_x\mu$ as $x\to+\infty$, passing to a further subsequence for each rational $v$ gives the same integral $\int_v^1 f'(z)\,\sigma((z,1])\,dz = L_+(v)$, independent of the original subsequence. By continuity of the integral in $v$, any two subsequential mixing measures $\sigma_1,\sigma_2$ satisfy $\int_v^1 f'(z)\,\sigma_1((z,1])\,dz = \int_v^1 f'(z)\,\sigma_2((z,1])\,dz$ for all $v\in(0,1)$. Differentiating almost everywhere determines $\sigma((v,1])$ wherever $f'(v)=1-2v\neq 0$, hence almost everywhere on $(0,1)$. Right-continuity of $v\mapsto\sigma((v,1])$ then determines it at every $v\in[0,1)$, including $v=1/2$, and total mass $1$ determines $\sigma(\{0\})$. Thus $\sigma_+$ is unique, proving weak convergence of $\tau_x\mu$ as $x\to+\infty$. The identical argument applies as $x\to-\infty$, identifying $\sigma_-$ and showing $L_\pm(v)=T_\pm(v)$.
+
+Finally, summing~\eqref{eq:QU-balance} over $i\in\Z$ and dropping the nonnegative terms $a_U(i)$ gives
+\[
+ T_-(v) - T_+(v) = L_-(v) - L_+(v) \ge \kappa\Pb(\eta_0=1,\,\xi_0=0) \ge \kappa\max\big(\E_\mu[\eta_0]-v,\,0\big),
+\]
+which is~\eqref{eq:flux-ineq}.
+\end{proof}
+
+\begin{corollary}[Exclusion of high-to-low pure tails]\label{cor:high-low}
+If a stationary law $\mu$ has pure Bernoulli tails $(a,b)$ with $a\in(1/2,1)$, then necessarily $b>a$. In particular, no stationary law has pure tails $(a,b)$ with $a>1/2\ge b$.
+\end{corollary}
+
+\begin{proof}
+Suppose $b<a$ with $a\in(1/2,1)$. Choose $v\in(\max(b,1/2),a)$; then $f(v)>f(a)$, so $T_-(v)=f(a)-f(v)<0$ while $T_+(v)=0$, contradicting~\eqref{eq:flux-ineq}. If $b=a\in(1/2,1)$, then $J_-=J_+=f(a)>0$, so~\eqref{eq:sink-balance} gives $\E_\mu[\eta_0]=0$, which forces $J_+=0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Two-tail comparison and uniqueness]\label{thm:two-tail}
+Let $\mu$ and $\nu$ be two stationary probability measures of~\eqref{eq:generator} having pure Bernoulli tails $(a,b)$ and $(a',b')$, respectively. If $a\le a'$, $b\le b'$, and $a'>0$, then $\mu\le\nu$ in stochastic order. In particular:
+\begin{enumerate}
+ \item two invariant laws with the same pure Bernoulli tails $(a,b)$ with $a>0$ coincide;
+ \item for any fixed $a\in(0,1)$, there is at most one invariant law with pure upstream tail $a$ and a pure downstream tail $b\in[0,1/2]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take a stationary shared-sink basic joining $(\eta,\xi)$ of $\mu$ and $\nu$ by time averaging from an arbitrary initial coupling. We first show that the right Ces\`aro average $M^{-1}\sum_{x=1}^M \E[U_x]\to 0$ as $M\to\infty$. Indeed, any subsequential weak limit of $M^{-1}\sum_{x=1}^M \tau_x(\eta,\xi)$ is a translation-invariant stationary basic joining of homogeneous TASEPs (the translated origin term in any cylinder generator has weight $O(1/M)$) with marginals $\nu_b$ and $\nu_{b'}$. By Lemma~\ref{lem:transport}(1), opposite discrepancies cannot coexist in this limit, so each realization is ordered. Because the spatial empirical densities are $b$ and $b'$ almost surely, if $b<b'$ then $\eta\ge\xi$ has probability~$0$, while if $b=b'$ then on $\{\eta\ge\xi\}$ the empirical average of $U$ vanishes almost surely, giving $\E[U_0\1_{\{\eta\ge\xi\}}]=0$ by translation invariance and dominated convergence. Hence $\E[U_0]=0$ in every subsequential limit, proving the right Ces\`aro claim. The same argument on negative sites gives $M^{-1}\sum_{x=-M}^{-1}\E[U_x]\to 0$.
+
+Consequently, we may pick sequences $l_k\to-\infty$ and $r_k\to+\infty$ with $\E[U_{l_k-1}]\to 0$ and $\E[U_{r_k+1}]\to 0$. Applying stationarity to the expected number of $U$ discrepancies in $[l_k,r_k]$, the inward flux from the two boundary arrows is at most $\E[U_{l_k-1}]+\E[U_{r_k+1}]$, while internal opposite pairs annihilate at rate~$1$ and killing removes $U_0$ at rate $\kappa$. Letting $k\to\infty$ gives $\Pb(U_0=1)=0$ and zero annihilation rate on every bond. By finite-interval sorting, opposite signs cannot coexist in the original joining $(\eta,\xi)$.
+
+Since $\nu$ has pure upstream tail $\nu_{a'}$ with $a'>0$, the probability that $\xi$ has only finitely many particles on $(-\infty,0]$ is bounded by $(1-a')^m$ (testing distant blocks of length $m$) for every $m$, hence is~$0$. Lemma~\ref{lem:transport}(2) therefore gives $U_x=0$ almost surely for all $x\in\Z$, so $\mu\le\nu$.
+
+Part~(1) follows immediately by applying the comparison in both directions. For part~(2), suppose $\mu,\nu$ have pure tails $(a,b)$ and $(a,b')$ with $0\le b\le b'\le 1/2$. Then $\mu\le\nu$, so $\E_\mu[\eta_0]\le\E_\nu[\eta_0]$. Since $J_-(\mu)=J_-(\nu)=f(a)$,~\eqref{eq:sink-balance} gives $f(b)=J_+(\mu)\ge J_+(\nu)=f(b')$. Strict increase of $f$ on $[0,1/2]$ forces $b=b'$, and part~(1) gives $\mu=\nu$.
+\end{proof}
+
+\section{Canonical low-density family, capacity, and fixed-upstream bound}\label{sec:canonical}
+
+\begin{proposition}[Existence and dominated uniqueness of $\mu_a$]\label{prop:mu-a}
+For every $a\in(0,1/2]$, starting the killed process from $\nu_a$ produces stochastically decreasing marginals whose weak limit $\mu_a$ is the unique stationary law $\mu$ satisfying $\mu\le\nu_a$ and $J_-(\mu)=f(a)$ (equivalently, $\mu\le\nu_a$ with upstream local limit $\nu_a$). Moreover, $J_+(\mu_a)>0$.
+\end{proposition}
+
+\begin{proof}
+On $[-L,L]$, consider the open chain with entry rate $a$ at $-L$ and exit rate $1-a$ at $L$. Without the sink, its stationary law is $\nu_a|_{[-L,L]}$ (on any cylinder test, the boundary terms match one additional independent Bernoulli$(a)$ site at each end). Adding the sink lowers the stationary law in stochastic order, so the finite incoming current $a\Pb(\eta_{-L}=0)$ is at least $a(1-a)=f(a)$. Any subsequential weak limit $\mu$ as $L\to\infty$ is stationary for~\eqref{eq:generator}, obeys $\mu\le\nu_a$, and has $J_-(\mu)\ge f(a)$.
+
+By Theorem~\ref{thm:tail-mixtures}, $\mu$ has an upstream Bernoulli mixture limit $\int\nu_r\,\sigma_-(dr)$, and $\mu\le\nu_a$ forces $\sigma_-$ to be supported on $[0,a]$ (compare empirical densities on long intervals). Since $f$ is strictly increasing on $[0,a]\subset[0,1/2]$ and $J_-(\mu)=\int_{[0,a]}f(r)\,\sigma_-(dr)\ge f(a)$, we must have $\sigma_-=\delta_a$ and $J_-(\mu)=f(a)$. If $J_+(\mu)=0$, Proposition~\ref{prop:zero-current}(3) and $\mu\le\nu_a$ (which rules out a full right half-line) would give $J_-(\mu)=0$, impossible; hence $J_+(\mu)>0$.
+
+Now evolve the killed process from $\nu_a$. Since the unkilled process from $\nu_a$ stays at $\nu_a$, we have $S_t\nu_a\le\nu_a$ for all $t\ge 0$, and monotonicity of the semigroup makes $S_t\nu_a$ decreasing in $t$. Its weak limit $\mu_a=\lim_{t\to\infty}S_t\nu_a$ is invariant and is the greatest invariant law dominated by $\nu_a$. In particular $\mu\le\mu_a\le\nu_a$, so $\mu_a$ also has upstream limit $\nu_a$, $J_-(\mu_a)=f(a)$, and $J_+(\mu_a)>0$.
+
+For uniqueness, let $\tilde{\mu}$ be any stationary law with $\tilde{\mu}\le\nu_a$ and $J_-(\tilde{\mu})=f(a)$. Then $\tilde{\mu}\le\mu_a$, so their downstream mixing distributions $\tilde{\sigma}_+,\sigma_+$ satisfy $\tilde{\sigma}_+\le_{\mathrm{st}}\sigma_+$ and both are supported on $[0,a]$. Since $f$ is increasing on $[0,a]$, $J_+(\tilde{\mu})\le J_+(\mu_a)$. On the other hand, $J_-(\tilde{\mu})=J_-(\mu_a)$ and~\eqref{eq:sink-balance} yield
+\[
+ J_+(\tilde{\mu}) - J_+(\mu_a) = \kappa\big(\E_{\mu_a}[\eta_0]-\E_{\tilde{\mu}}[\eta_0]\big) \ge 0.
+\]
+Thus $\E_{\tilde{\mu}}[\eta_0]=\E_{\mu_a}[\eta_0]$. Taking a stationary ordered shared-sink basic joining $(\tilde{\eta},\eta)$ of $\tilde{\mu}$ and $\mu_a$, we have $\Pb(\eta_0>\tilde{\eta}_0)=0$, no coexistence of opposite discrepancies, and $\tilde{\eta}$ has infinitely many particles on $(-\infty,0]$ almost surely because its upstream limit is $\nu_a$. Lemma~\ref{lem:transport}(2) (with the roles of $\eta$ and $\tilde{\eta}$ swapped) gives $\eta\le\tilde{\eta}$, hence $\tilde{\mu}=\mu_a$.
+\end{proof}
+
+\begin{proposition}[Pure Bernoulli right tail of $\mu_a$]\label{prop:right-tail}
+For every $a\in(0,1/2]$, the individual translates $\tau_x\mu_a$ as $x\to+\infty$ converge weakly to $\nu_{s(a)}$, where $s(a)\in(0,a)$ is the unique root in $(0,1/2)$ of $f(s(a))=J_+(\mu_a)$.
+\end{proposition}
+
+\begin{proof}
+We proceed in three steps.
+
+\emph{Step 1: Ergodic pullback and deterministic current.} Realize homogeneous TASEP in its two-sided stationary Bernoulli$(a)$ equilibrium together with its Harris arrows and an independent rate-$\kappa$ Poisson killing process at $0$. We verify that this marked trajectory is ergodic under time translations. For any time-invariant event $E$, approximating $E$ by events on finite time windows and shifting those approximations arbitrarily far into the past or future shows that $E$ belongs, modulo null sets, to both the past $\sigma$-field $\mathcal{F}_{(-\infty,0]}$ and the future $\sigma$-field $\mathcal{F}_{[0,\infty)}$. Conditional on the time-$0$ configuration, $\mathcal{F}_{(-\infty,0]}$ and $\mathcal{F}_{[0,\infty)}$ are independent, so $\1_E$ is a function of the time-$0$ configuration alone; by time invariance it is the same function at every time, and extremality of $\nu_a$ for homogeneous TASEP makes $E$ trivial.
+
+Start the killed process at time $-m$ from the homogeneous configuration at time $-m$ using the same marks. At any observation time $t$, the configuration decreases as $m$ increases, so the pullback limit exists, has marginal law $\mu_a$, and does not depend on the sequence of start times by monotonicity. It is therefore a time-equivariant factor of the ergodic marked trajectory, and finite-time graphical dependence ensures it evolves according to the killed dynamics. Let $A(t)$ count jumps across $(0,1)$ during $[0,t]$. Its compensator is $\int_0^t \eta_0(u)(1-\eta_1(u))\,du$, and the compensated martingale $M(t)$ has expected quadratic variation at most $t$, so $M(t)/t\to 0$ almost surely (by Doob's inequality along dyadic times and monotonicity of the jump count). By Birkhoff's ergodic theorem, $A(t)/t\to J=J_+(\mu_a)$ almost surely. Since $0<J_+(\mu_a)<f(a)$ (the strict upper bound holds because $\E_{\mu_a}[\eta_0]\ge J_+(\mu_a)>0$), the smaller root $s=s(a)$ of $f(s)=J$ satisfies $0<s<a\le 1/2$.
+
+\emph{Step 2: Macroscopic right density via height comparison.} Define two auxiliary homogeneous full-line TASEPs sharing the same future arrows on $i\ge 1$ as the killed pullback: both have fresh independent Bernoulli$(s)$ occupations on $i\le 0$; on $i\ge 1$, the lower auxiliary process starts empty and the upper auxiliary process starts from the homogeneous Bernoulli$(a)$ envelope of Step~1. For each of the three processes define its height function on $i\ge 0$ by
+\[
+ H_0(t) = -A_{\mathrm{proc}}(t), \qquad H_i(t) = H_0(t) + \sum_{j=1}^i \eta^{\mathrm{proc}}_j(t) \qquad (i\ge 1),
+\]
+where $A_{\mathrm{proc}}(t)$ is that process's jump count across $(0,1)$. Initially $H^{\mathrm{low}}_i(0)\le H^{\mathrm{kill}}_i(0)\le H^{\mathrm{up}}_i(0)$ for all $i\ge 0$. At an arrow $i\to i+1$ ($i\ge 1$), checking the three local cases $(\eta_i,\eta_{i+1})\in\{(1,0),(0,\cdot),(1,1)\}$ shows that $H_i$ is replaced by $\max(H_{i-1}, H_{i+1}-1)$ while all other heights are unchanged. This update is monotone and commutes with additive constants, so for all $i\ge 1$ and $t\ge 0$,
+\begin{equation}\label{eq:height-bound}
+ H^{\mathrm{low}}_i(t) - \sup_{0\le u\le t}\big|A^{\mathrm{low}}(u)-A^{\mathrm{kill}}(u)\big|
+ \le H^{\mathrm{kill}}_i(t)
+ \le H^{\mathrm{up}}_i(t) + \sup_{0\le u\le t}\big|A^{\mathrm{up}}(u)-A^{\mathrm{kill}}(u)\big|.
+\end{equation}
+
+For two-sided Bernoulli initial data, the hydrodynamic height limit of homogeneous TASEP is the integrated Riemann solution for the flux $f$~\cite[Theorem~4.2]{Fer18}; see also Rost~\cite{Ros81} and Rezakhanlou~\cite{Rez91}. For the upper $(s,a)$ data, the shock has speed $1-s-a>0$ (since $s<a\le 1/2$); for the lower $(s,0)$ data, the rarefaction fan has leftmost edge speed $1-2s>0$. To the left of these speeds both profiles have constant density $s$ and flux $f(s)$. Hence for each fixed $u\ge 0$, both $A^{\mathrm{low}}(un)/n$ and $A^{\mathrm{up}}(un)/n$ converge in probability to $uf(s)$, as does $A^{\mathrm{kill}}(un)/n$ by Step~1. Monotonicity of the jump counts and a finite grid on $[0,T]$ upgrade this to uniform convergence in probability on $[0,T]$. Choosing $T>0$ with $1/T < \min(1-2s, 1-s-a)$, both $H^{\mathrm{low}}_n(Tn)/n$ and $H^{\mathrm{up}}_n(Tn)/n$ converge in probability to $s-Tf(s)$. By~\eqref{eq:height-bound}, $H^{\mathrm{kill}}_n(Tn)/n\to s-Tf(s)$ in probability. Adding back $A^{\mathrm{kill}}(Tn)/n\to Tf(s)$ and using stationarity of $\mu_a$ yields $n^{-1}\sum_{j=1}^n \eta_j\to s$ in probability under $\mu_a$.
+
+\emph{Step 3: Identification of the right mixing measure.} By Theorem~\ref{thm:tail-mixtures}, the individual right translates $\tau_x\mu_a$ converge weakly to a Bernoulli mixture $\int_{[0,a]}\nu_r\,\sigma_+(dr)$. The empirical density limit gives $\int r\,\sigma_+(dr)=s$ (since the bounded averages converge in $L^1$), while stationarity of the right current gives $\int f(r)\,\sigma_+(dr)=J=f(s)$. Subtracting $f(s)=\int(r-r^2)\,\sigma_+(dr)$ from $s-s^2$ yields $\Var_{\sigma_+}(r)=0$, so $\sigma_+=\delta_s$.
+\end{proof}
+
+\begin{proposition}[Continuity and global capacity]\label{prop:capacity}
+\leavevmode
+\begin{enumerate}
+ \item For $0\le a\le a'\le 1/2$ (with $\mu_0=\delta_{\mathbf{0}}$) and $0<\kappa\le\kappa'$,
+ \begin{equation}\label{eq:continuity}
+  0 \le J_+(\mu_{a'}) - J_+(\mu_a) \le f(a') - f(a), \qquad
+  0 \le J_+(\mu_{a,\kappa}) - J_+(\mu_{a,\kappa'}) \le a(\kappa'-\kappa).
+ \end{equation}
+ \item Let $A_{\mathrm{step}}(t)$ be the transmitted jump count across $(0,1)$ started from the step configuration $\eta^{\mathrm{step}}_x=\1_{\{x\le 0\}}$. Under common arrows and killing marks, $A_{\mathrm{step}}(t)\ge A_\eta(t)$ pathwise for every initial configuration $\eta$ and every $t\ge 0$. As $t\to\infty$, the time-averaged laws from $\eta^{\mathrm{step}}$ converge weakly to $\mu_{1/2}$, and
+ \begin{equation}\label{eq:capacity-limit}
+  \frac{A_{\mathrm{step}}(t)}{t} \to C = J_+(\mu_{1/2}) \le \frac{1}{4(1+\kappa)} \qquad \text{almost surely and in } L^1.
+ \end{equation}
+ In particular $J_+(\mu)\le C$ for every stationary law $\mu$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By the monotone construction, $\mu_a\le\mu_{a'}$, so $s(a)\le s(a')\le 1/2$ and $\E_{\mu_a}[\eta_0]\le\E_{\mu_{a'}}[\eta_0]$. Monotonicity of $f$ on $[0,1/2]$ gives the lower bound in the first inequality of~\eqref{eq:continuity}, and~\eqref{eq:sink-balance} gives the upper bound. For varying $\kappa\le\kappa'$, couple both systems from the same initial $\nu_a$ using identical arrows, identical rate-$\kappa$ marks, and extra independent rate-$(\kappa'-\kappa)$ marks for the stronger sink. At every time $t$, the difference in transmitted counts equals the number of discrepancies on $x\ge 1$ (initially~$0$). Each discrepancy is created at an extra mark encountering an occupied site $0$ in the $\kappa'$-process, whose expected occupation is at most $a$ by $\nu_a$-domination. Thus the expected count difference on $[0,t]$ is at most $a(\kappa'-\kappa)t$; dividing by $t$ and passing to $t\to\infty$ gives the second inequality in~\eqref{eq:continuity}.
+
+(2) Under common arrows and killing marks, if two initial configurations agree on $x\ge 1$ and satisfy $\eta\le\tilde{\eta}$ on $x\le 0$, then by conservation of discrepancies on $x\ge 1$ (where there is no killing), $\tilde{A}(t)-A(t)$ equals the number of discrepancies on $x\ge 1$ at time $t$, which is nonnegative. Similarly, if two initial configurations agree on $x\le 0$ and satisfy $\eta\ge\tilde{\eta}$ on $x\ge 1$, then $\tilde{A}(t)-A(t)$ equals the number of discrepancies on $x\le 0$ at time $t$ plus the cumulative number of discrepancies killed at $0$ during $[0,t]$, again nonnegative. Given any initial $\eta$, filling $x\le 0$ and then emptying $x\ge 1$ produces $\eta^{\mathrm{step}}$ and increases $A(t)$ pathwise at each step.
+
+Now compare the killed process from $\eta^{\mathrm{step}}$ to homogeneous TASEP from $\eta^{\mathrm{step}}$ under common arrows. The killed configuration stays below the unkilled one; in the homogeneous rarefaction fan~\cite{Lig75}, local equilibrium at any fixed site is $\nu_{1/2}$ and the mean current across $(-1,0)$ converges to $1/4$. Hence every subsequential limit $\mu$ of the Ces\`aro time-averaged laws of the killed step is stationary and obeys $\mu\le\nu_{1/2}$. Moreover, the incoming count across $(-1,0)$ of the killed step exceeds that of the unkilled step by the number of missing particles on $x\le -1$ (initially~$0$, and killing acts to the right of $(-1,0)$), so $J_-(\mu)\ge 1/4$. Since $\mu\le\nu_{1/2}$ forces $J_-(\mu)\le 1/4$, Proposition~\ref{prop:mu-a} identifies $\mu=\mu_{1/2}$. Thus the time-averaged laws converge to $\mu_{1/2}$, and $\E[A_{\mathrm{step}}(t)]/t\to J_+(\mu_{1/2})=C$. Applying the pathwise bound to any stationary initial law and taking expectations gives $J_+(\mu)\le C$, while~\eqref{eq:sink-balance} gives $(1+\kappa)C \le J_-(\mu_{1/2})=1/4$.
+
+For almost-sure convergence, let $N_{t,u}$ be the transmitted count on $[t,u]$ when restarted from $\eta^{\mathrm{step}}$ at time $t$. Pathwise maximality gives $N_{0,t+u}\le N_{0,t}+N_{t,t+u}$. Because the marked Poisson increments are stationary and ergodic under integer shifts and $0\le \E[N_{0,1}]\le 1$, Kingman's subadditive ergodic theorem gives $N_{0,n}/n\to\inf_n \E[N_{0,n}]/n = C$ almost surely; monotonicity of $A_{\mathrm{step}}(t)$ extends the limit to real $t$.
+\end{proof}
+
+\begin{proposition}[Converging finite-time brackets for $f(s(a))$]\label{prop:brackets}
+Fix $a\in(0,1/2]$. Let $N_a(t)$ be the jump count across $(0,1)$ during $[0,t]$ of the killed process started from the random step with independent Bernoulli$(a)$ sites on $x\le 0$ and all sites $x\ge 1$ empty. Then for every $t>0$,
+\begin{equation}\label{eq:brackets}
+ f(a) - \kappa\,\E_{\nu_a}[\eta_0(t)] \le f(s(a)) \le \frac{\E[N_a(t)]}{t},
+\end{equation}
+and both outer quantities converge to $f(s(a))$ as $t\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Since $S_t\nu_a$ decreases to $\mu_a$, $\E_{\nu_a}[\eta_0(t)]$ decreases to $\E_{\mu_a}[\eta_0]$, so~\eqref{eq:sink-balance} gives the lower bound and its convergence. For the upper bound, couple $\mu_a\le\nu_a$ at time~$0$; raising the left half of $\mu_a$ to $\nu_a|_{x\le 0}$ and then clearing $x\ge 1$ increases the transmitted count pathwise by the two half-line discrepancy identities in the proof of Proposition~\ref{prop:capacity}(2), producing the random step initial law and proving $f(s(a)) \le \E[N_a(t)]/t$.
+
+The killed random step stays below the homogeneous $(a,0)$ random step, which stays below $\nu_a$ by attractiveness (its initial law is below $\nu_a$ and $\nu_a$ is invariant) and whose mean current across $(-1,0)$ converges to $f(a)$ (including at $a=1/2$, the left edge of the rarefaction fan~\cite{Fer18}), and its incoming count across $(-1,0)$ dominates the homogeneous count by conservation on $x\le -1$. Hence every subsequential time-averaged limit $\mu$ is stationary, obeys $\mu\le\nu_a$, and has $J_-(\mu)\ge f(a)$, forcing $\mu=\mu_a$ by Proposition~\ref{prop:mu-a}. Thus $\E[N_a(t)]/t\to J_+(\mu_a)=f(s(a))$.
+\end{proof}
+
+\begin{proposition}[Unique maximizer at prescribed low upstream density]\label{prop:fixed-upstream}
+Fix $a\in(0,1/2]$ and let $\mu$ be any stationary law whose upstream translates converge locally to $\nu_a$. Then $\mu_a\le\mu$ and $J_+(\mu)\le f(s(a))$. Equality $J_+(\mu)=f(s(a))$ holds if and only if $\mu=\mu_a$; otherwise the downstream mixing measure $\sigma_+$ of $\mu$ satisfies $\sigma_+((1-s(a),1])>0$.
+\end{proposition}
+
+\begin{proof}
+Write $s=s(a)$ and take a stationary shared-sink basic joining $(\eta,\xi)$ of $\mu$ and $\mu_a$. Both signed discrepancy transports $Q_U(i)$ and $Q_V(i)$ are bounded and nonincreasing on $\Z$. Since both marginals have upstream limit $\nu_a$, every left spatial Ces\`aro limit of the joining is diagonal by Lemma~\ref{lem:transport}(1), so $Q_U(-\infty)=Q_V(-\infty)=0$ and hence $Q_U(+\infty)\le 0$ and $Q_V(+\infty)\le 0$. Taking a right spatial Ces\`aro limit of the joining, the first marginal has mixing law $\sigma_+$ (let $R\sim\sigma_+$) and the second is $\nu_s$; the ordered-coupling flux computation of Theorem~\ref{thm:tail-mixtures} gives
+\begin{equation}\label{eq:fixed-up-flux}
+ \E\big[(f(R)-f(s))\1_{\{R>s\}}\big] = Q_U(+\infty) \le 0, \qquad
+ \E\big[(f(s)-f(R))\1_{\{R<s\}}\big] = Q_V(+\infty) \le 0.
+\end{equation}
+Because $s\le 1/2$, $f(s)>f(r)$ for all $r<s$, so the second inequality in~\eqref{eq:fixed-up-flux} forces $R\ge s$ almost surely. Thus the right Ces\`aro density of $V$ is~$0$, and its left Ces\`aro density is also~$0$. Summing the $V$-discrepancy balance between distant endpoints with small $\E[V_l],\E[V_r]$ shows $\Pb(V_0=1)=0$ and zero annihilation rates everywhere, so $U$ and $V$ cannot coexist. Since $\eta$ has upstream limit $\nu_a$ ($a>0$) and thus infinitely many particles on $(-\infty,0]$ almost surely, Lemma~\ref{lem:transport}(2) (applied to $V$) gives $V_x=0$ almost surely for all $x$, i.e.\ $\mu_a\le\mu$.
+
+Since $R\ge s$ almost surely, the first inequality in~\eqref{eq:fixed-up-flux} gives $J_+(\mu)=\E[f(R)]\le f(s)$. If equality holds, then since $J_-(\mu)=J_-(\mu_a)=f(a)$,~\eqref{eq:sink-balance} gives $\E_\mu[\eta_0]=\E_{\mu_a}[\eta_0]$, so $\Pb(U_0=1)=0$ in the ordered joining $\xi\le\eta$. Since $\xi\sim\mu_a$ has infinitely many particles on $(-\infty,0]$ almost surely, Lemma~\ref{lem:transport}(2) yields $U_x=0$ almost surely for all $x$, hence $\mu=\mu_a$. Finally, if $R\in[s,1-s]$ almost surely, then $f(R)\ge f(s)$ everywhere, forcing $J_+(\mu)=f(s)$ and $\mu=\mu_a$.
+\end{proof}
+
+\section{Pure high-density and two-input phases}\label{sec:pure}
+
+\begin{proposition}[High-density reference family $\lambda_b$]\label{prop:lambda-b}
+For each $b\in[1/2,1]$, let $\lambda_b=\lim_{t\to\infty}S_t\nu_b$ be the greatest stationary law dominated by $\nu_b$.
+\begin{enumerate}
+ \item For $b\in[1/2,b_c]$, $\lambda_b = \mu_{1/2}$.
+ \item For $b\in(b_c,1]$, $\lambda_b$ has pure Bernoulli downstream tail $\nu_b$ and pure Bernoulli upstream tail $\nu_{A(b)}$, where $A(b)\in[1/2,1]$ is the larger root of $f(A)=J_-(\lambda_b)$.
+ \item Setting $A(b_c)=1/2$, the map $b\mapsto A(b)$ is continuous and nondecreasing on $[b_c,1]$, with
+ \begin{equation}\label{eq:A-continuity}
+  0 \le f(A(b)) - f(A(b')) \le f(b) - f(b') \qquad (b_c \le b \le b' \le 1),
+ \end{equation}
+ and $A(1)=\max(1/2,1-\kappa)$.
+ \item Every stationary law $\mu$ of~\eqref{eq:generator} obeys $\mu\le\lambda_1$, so its upstream mixing measure $\sigma_-$ is supported on $[0,A(1)]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $S_t\nu_b$ decreases in $t$ and increases in $b$, $\lambda_b$ is well-defined, stationary, nondecreasing in $b$, and obeys $\mu_{1/2}\le\lambda_b\le\nu_b$ for all $b\in[1/2,1]$. Exactly as in Step~1 of Proposition~\ref{prop:right-tail}, pulling back from the two-sided stationary homogeneous Bernoulli$(b)$ trajectory (including $b=1$, where the homogeneous configuration is identically~$1$) realizes $\lambda_b$ as a time-ergodic factor with deterministic almost-sure incoming and outgoing currents $J_-(\lambda_b)$ and $J_+(\lambda_b)$.
+
+Let $R$ have the downstream mixing distribution of $\lambda_b$ (Theorem~\ref{thm:tail-mixtures}). Since $\mu_{1/2}\le\lambda_b\le\nu_b$, we have $s_*\le R\le b$ almost surely. Coupling the killed evolution from $\nu_b$ below the unkilled equilibrium from the same $\nu_b$ configuration, the excess number of unkilled particles on $x\ge 1$ at time $t$ equals the unkilled minus killed transmitted count across $(0,1)$; taking expectations and time averages yields $J_+(\lambda_b)=\E[f(R)]\le f(b)$.
+
+If $b\in[1/2,b_c]$, then $f(r)\ge f(s_*)=C$ for all $r\in[s_*,b]$, so $J_+(\lambda_b)\ge C$. By Proposition~\ref{prop:capacity}(2), $J_+(\lambda_b)=C$. Since $\lambda_b\ge\mu_{1/2}$,~\eqref{eq:sink-balance} gives $J_-(\lambda_b)\ge J_-(\mu_{1/2})=1/4$, while every upstream Bernoulli mixture has $J_-\le 1/4$. Hence $J_-(\lambda_b)=1/4$ and $\E_{\lambda_b}[\eta_0]=\E_{\mu_{1/2}}[\eta_0]$. In a stationary ordered shared-sink joining of $\mu_{1/2}$ and $\lambda_b$, Lemma~\ref{lem:transport}(2) forces $\lambda_b=\mu_{1/2}$, proving~(1).
+
+Now let $b\in(b_c,1]$. Then $f(r)>f(b)$ on $[s_*,b)$ by strict concavity, so $\E[f(R)]\le f(b)$ forces $R=b$ almost surely, identifying the pure downstream tail $\nu_b$. For the upstream tail, $\lambda_b\ge\mu_{1/2}$ forces its upstream mixing measure to be supported on $[1/2,1]$. Write $j=J_-(\lambda_b)$. If $j=1/4$, the unique maximum of $f$ at $1/2$ forces the upstream mixing law to be $\delta_{1/2}$, so $A(b)=1/2$. Otherwise $0<j<1/4$ ($j=0$ is impossible: by~\eqref{eq:sink-balance}, $J_-(\lambda_b)=J_+(\lambda_b)+\kappa\E_{\lambda_b}[\eta_0]\ge\kappa\E_{\mu_{1/2}}[\eta_0]>0$, since $\lambda_b\ge\mu_{1/2}$ and $\E_{\mu_{1/2}}[\eta_0]\ge J_+(\mu_{1/2})=C>0$); let $q\in(0,1/2)$ be the smaller root of $f(q)=j$.
+
+On the reflected half-line $k=-x\ge 1$, view holes $\tilde{\eta}_k = 1-\eta_{-k}$ as right-moving particles. Their jump count across $(0,1)$ is the original jump count across $(-1,0)$, asymptotic to $jt$ almost surely. Because $\lambda_b\ge\mu_{1/2}$, the reflected holes are dominated by the reflected holes of $\mu_{1/2}$, which have pure right-translate limit $\nu_{1/2}$. For any field with pure Bernoulli$(p)$ translates, $n^{-1}\sum_{k=1}^n \tilde{\eta}_k\to p$ in $L^1$ (partition into length-$m$ blocks, use translate convergence for fixed $m$, discard the $O(m/n)$ remainder, and send $m\to\infty$), and bounded increments upgrade this to uniform convergence of scaled heights on $[0,Bn]$ for every fixed $B>0$. Thus the initial cumulative hole heights of $\lambda_b$ lie between $0$ and $m/2+o_\Pb(n)$ uniformly on $0\le m\le Bn$.
+
+Compare these hole heights with two homogeneous full-line TASEPs having initial densities $(q,0)$ and $(q,1/2)$ sharing the arrows on $k\ge 1$. Both the $(q,0)$ rarefaction and the $(q,1/2)$ shock have strictly positive leftmost speeds ($1-2q>0$ and $1/2-q>0$), so their boundary currents at scaled time $un$ divided by $n$ converge uniformly on $[0,T]$ in probability to $uj$, matching the killed boundary current. By the finite-speed Poisson bound for consecutive rings on bonds $(n,n+1),\dots,(Bn-1,Bn)$, for $B>1+2T$ sites beyond $Bn$ cannot influence site $n$ by time $Tn$ with probability tending to~$1$. Choosing $T$ with $1/T<\min(1-2q,1/2-q)$, the monotone height comparison~\eqref{eq:height-bound} shows that $n^{-1}\sum_{k=1}^n \tilde{\eta}_k\to q$ in probability under $\lambda_b$. Hence the hole mixing variable $S$ of the upstream limit satisfies $\E[S]=q$ and $\E[f(S)]=j=f(q)$, giving $\Var(S)=0$. Thus the upstream particle limit is pure $\nu_{1-q}=\nu_{A(b)}$, proving~(2).
+
+For~(3), when $b_c\le b\le b'\le 1$, monotonicity $\lambda_b\le\lambda_{b'}$ gives $1/2\le A(b)\le A(b')$ and $\E_{\lambda_b}[\eta_0]\le\E_{\lambda_{b'}}[\eta_0]$. Subtracting~\eqref{eq:sink-balance} for $\lambda_b$ and $\lambda_{b'}$ yields~\eqref{eq:A-continuity}, and continuity of the inverse of $f$ on $[1/2,1]$ gives continuity of $A$ on $[b_c,1]$ (including at $b_c$, where $f(b_c)=f(s_*)=J_+(\lambda_{b_c})$). At $b=1$, $\lambda_1$ is the decreasing limit from the all-full configuration $\eta\equiv 1$. The right half $x\ge 1$ stays full, while the holes, created at $k=0$ by the killing clock, form on $k=-x\ge 0$ the half-line TASEP with entry rate $\kappa$ at $k=0$, started empty. By Liggett's half-line theorem~\cite{Lig75,Son09}, for $0<\kappa\le 1$ the limiting hole density is $\min(\kappa,1/2)$, so $A(1)=\max(1/2,1-\kappa)$. For $\kappa>1$, coupling to the $\kappa=1$ maximal state gives $\mu_{1/2,\kappa}\le\lambda_{1,\kappa}\le\lambda_{1,1}$, forcing $A(1)=1/2=\max(1/2,1-\kappa)$.
+
+Part~(4) holds because every invariant law is dominated by $\nu_1$, hence by $\lambda_1=\lim_{t\to\infty}S_t\nu_1$.
+\end{proof}
+
+\begin{proposition}[Two-input family via red/blue discrepancies]\label{prop:two-input}
+For every pair $(a,b)$ satisfying~\eqref{eq:admissible}, i.e.\ $b_c<b\le 1$, $0<a<1-A(b)$, and $f(b)<f(s(a))$, there exists a unique stationary law $\theta_{a,b}$ with pure Bernoulli tails $(a,b)$.
+\end{proposition}
+
+\begin{proof}
+Uniqueness follows from Theorem~\ref{thm:two-tail}(1). For existence, since $a<1-A(b)\le 1/2 < b$, we have $\mu_a\le\lambda_b$. Take a stationary ordered shared-sink basic joining $(L_t,U_t)$ of $\mu_a$ and $\lambda_b$ on a two-sided stationary realization (by gluing and time-averaging the ergodic pullbacks of Propositions~\ref{prop:right-tail} and~\ref{prop:lambda-b}). Note that $a<1-A(b)$ with $a<1/2\le A(b)$ is equivalent to $f(a)<f(A(b))$. Thus the net rightward discrepancy counts $D_-(s,t)$ across $(-1,0)$ and $D_+(s,t)$ across $(0,1)$ (equal to $U$-count minus $L$-count) have almost-sure forward and backward drifts
+\begin{equation}\label{eq:drifts}
+ \Delta_- = f(A(b)) - f(a) > 0, \qquad \Delta_+ = f(b) - f(s(a)) < 0,
+\end{equation}
+because each marginal is time-ergodic separately (no joint ergodicity is required).
+
+At $t=0$, define a third configuration $M_0$ by $M_0(x)=L_0(x)$ for $x\le 0$ and $M_0(x)=U_0(x)$ for $x\ge 1$, and evolve $(L_t,M_t,U_t)$ with common arrows and killing marks. Then $L_t\le M_t\le U_t$ for all $t\ge 0$. Call a discrepancy (a site where $L_t(x)=0$, $U_t(x)=1$) \emph{red} if $M_t(x)=0$ and \emph{blue} if $M_t(x)=1$. Initially every red lies to the left of every blue. This color ordering is preserved by every update: a discrepancy moves right into a common hole, moves left when overtaken by a common particle, or is deleted by a killing mark at $0$; two adjacent discrepancies with red on the left and blue on the right have $M$-occupations $(0,1)$ and therefore cannot swap across their shared arrow.
+
+Let $Q_-(t)$ be the number of blues on $x\le -1$ and $Q_+(t)$ the number of reds on $x\ge 1$. Both start at~$0$ and are finite at every finite time. Whenever $Q_-(t)>0$, color ordering forces the rightmost discrepancy on $x\le -1$ and every discrepancy on $x\ge 0$ to be blue, so every discrepancy crossing $(-1,0)$ changes $Q_-$ by minus the signed rightward crossing; when $Q_-=0$, an increase can only come from a leftward crossing (of size~$1$). Therefore $Q_-(t)$ is bounded by the zero-reflected walk driven by $-D_-$, and symmetrically $Q_+(t)$ is bounded by the zero-reflected walk driven by $D_+$:
+\begin{equation}\label{eq:reflected-bounds}
+ Q_-(t) \le \sup_{0\le s\le t}\big(-D_-(s,t)\big), \qquad
+ Q_+(t) \le \sup_{0\le s\le t} D_+(s,t).
+\end{equation}
+By stationarity of the increments of $(L_t,U_t)$, the first supremum in~\eqref{eq:reflected-bounds} has the same distribution as $\sup_{0\le u\le t}(-D_-(-u,0))$, and is therefore bounded stochastically by $\sup_{u\ge 0}(-D_-(-u,0))$. Since $D_-(-u,0)/u\to\Delta_->0$ almost surely and only finitely many crossings occur on bounded intervals, this all-time supremum is finite almost surely. Likewise $\sup_{u\ge 0}D_+(-u,0)<\infty$ almost surely because $\Delta_+<0$. Thus the families $\{Q_-(t):t\ge 0\}$ and $\{Q_+(t):t\ge 0\}$ are uniformly tight.
+
+Let $(L,M,U)$ be any subsequential weak limit of the Ces\`aro time-averaged laws of $(L_t,M_t,U_t)$. Truncating $Q_-$ and $Q_+$ to finite spatial windows and passing to the limit preserves the uniform tail bounds, so under this stationary triple $M$ differs from $L$ at only finitely many sites on $x\le -1$ and from $U$ at only finitely many sites on $x\ge 1$ almost surely. Hence a fixed finite window translated to $-\infty$ agrees with $L$ with probability tending to~$1$, and translated to $+\infty$ agrees with $U$ with probability tending to~$1$. Therefore the marginal law of $M$ is stationary with pure Bernoulli tails $(a,b)$.
+\end{proof}
+
+\begin{proposition}[Complete list of pure-ended stationary laws]\label{prop:pure-list}
+The positive-input stationary laws with pure Bernoulli tails $(a,b)$ are precisely $\mu_a$ ($0<a\le 1/2$), $\lambda_b$ ($b_c<b\le 1$), and $\theta_{a,b}$ for $(a,b)$ satisfying~\eqref{eq:admissible}. Each of these laws is extremal among all invariant probability measures.
+\end{proposition}
+
+\begin{proof}
+Suppose $\mu$ is stationary with pure tails $(a,b)$ and $a>0$. The case $a=1$ is impossible by Proposition~\ref{prop:lambda-b}(4), since $A(1)=\max(1/2,1-\kappa)<1$. If $b\le 1/2$, Corollary~\ref{cor:high-low} forces $a\le 1/2$, and Theorem~\ref{thm:two-tail}(2) gives $\mu=\mu_a$.
+
+Assume now that $b>1/2$. By Proposition~\ref{prop:capacity}(2), $f(b)=J_+(\mu)\le C=f(b_c)$, so $b\ge b_c$. If $b=b_c$: for $a\le 1/2$, Proposition~\ref{prop:fixed-upstream} requires either $b=s(a)$ (impossible since $b_c>1/2$) or $b>1-s(a)\ge b_c$ (contradiction); for $a>1/2$, Theorem~\ref{thm:two-tail} gives $\mu_{1/2}\le\mu$, so~\eqref{eq:sink-balance} and $J_+(\mu)=f(b_c)=C=J_+(\mu_{1/2})$ yield $f(a)=J_-(\mu)\ge J_-(\mu_{1/2})=1/4$, forcing $a=1/2$, contradiction.
+
+Thus $b>b_c$. Compare $\mu$ (tails $(a,b)$) with $\lambda_b$ (tails $(A(b),b)$) via Theorem~\ref{thm:two-tail}. If $a>A(b)$, then $\lambda_b\le\mu$, so equal outgoing currents $f(b)$ and~\eqref{eq:sink-balance} force $f(a)\ge f(A(b))$, impossible since $f$ is strictly decreasing on $[1/2,1]$ and $A(b)\ge 1/2$. If $a=A(b)$, then $\mu=\lambda_b$ by Theorem~\ref{thm:two-tail}(1). If $a<A(b)$, then $\mu\le\lambda_b$, so~\eqref{eq:sink-balance} gives $f(a)\le f(A(b))$. Equality $f(a)=f(A(b))$ would force $\E_\mu[\eta_0]=\E_{\lambda_b}[\eta_0]$, whence Lemma~\ref{lem:transport}(2) would give $\mu=\lambda_b$, contradicting $a<A(b)$. Hence $f(a)<f(A(b))$, which together with $a<A(b)$ and $A(b)\ge 1/2$ is equivalent to $a<1-A(b)$. In particular $a<1/2$, so Proposition~\ref{prop:fixed-upstream} forces $b>1-s(a)$, i.e.\ $f(b)<f(s(a))$. Thus $(a,b)$ satisfies~\eqref{eq:admissible} and $\mu=\theta_{a,b}$.
+
+Finally, let $\mu$ be any of the listed positive-input pure-ended laws, and suppose $\mu = p\mu_1 + (1-p)\mu_2$ for invariant laws $\mu_1,\mu_2$ and $p\in(0,1)$. By Theorem~\ref{thm:tail-mixtures}, the upstream and downstream mixing measures depend affinely on the invariant law. Since point masses $\delta_a$ and $\delta_b$ are extreme points of the simplex of probability measures on $[0,1]$, both $\mu_1$ and $\mu_2$ must have pure tails $(a,b)$, whence $\mu_1=\mu_2=\mu$ by Theorem~\ref{thm:two-tail}(1).
+\end{proof}
+
+\section{Exhaustion of extremal invariant laws}\label{sec:exhaustion}
+
+To prove that no extremal invariant measure can have a nondegenerate tail mixture, we adapt the sign-change method of Chayes and Liggett~\cite[\S 2]{CL07} to the killed generator~\eqref{eq:generator}.
+
+\begin{lemma}[At most two sign changes]\label{lem:sign-changes}
+Let $(\eta,\xi)$ be any stationary shared-sink basic joining of two killed processes. Form the sequence of signs in $\{+,-\}$ obtained by writing $+$ where $\eta_x>\xi_x$, $-$ where $\eta_x<\xi_x$, and deleting sites where $\eta_x=\xi_x$. Almost surely this sequence has at most two changes of sign on $\Z$.
+\end{lemma}
+
+\begin{proof}
+Under the shared sink, discrepancies are never born; every internal annihilation removes two discrepancies (one $+$ and one $-$). Applying stationarity to the total discrepancy count on $[-M,M]$, the two boundary arrows supply at most $2$ discrepancies per unit time, so the expected number of internal annihilations on $[-M,M]$ per unit time is at most~$1$. Sending $M\to\infty$, the expected total number of annihilations anywhere on $\Z$ in a unit time interval is at most~$1$.
+
+For fixed $k\ge 1$ and $i\in\Z$, let $E_i(k)$ be the event that $[i,i+k]$ contains both $+$ and $-$. Freezing the boundary bonds of $[i,i+k]$ for one time unit, suppressing the sink if $0\in[i,i+k]$, and prescribing finitely many rightward sorting sweeps on $[i,i+k]$ forces at least one annihilation inside $[i,i+k]$ with conditional probability at least $p(k,\kappa)>0$ independent of $i$. Summing $p(k,\kappa)\Pb(E_i(k))$ over $i\in\Z$, each annihilation is counted in at most $k+1$ blocks, so
+\begin{equation}\label{eq:summable-pairs}
+ \sum_{i\in\Z} \Pb(E_i(k)) < \infty \qquad (k\ge 1).
+\end{equation}
+
+For $m<n$, let $g_{m,n}$ be the number of sign changes in the discrepancy word on $[m,n]$. Every internal arrow or killing mark leaves $g_{m,n}$ unchanged or decreases it (deleting a letter or an adjacent opposite pair never increases the number of sign changes). An increase of $g_{m,n}$ can occur only at a boundary clock, has size~$1$, and requires at the left boundary a discrepancy at $m-1$ whose sign opposes the first discrepancy inside $[m,n]$. For $n-m\ge k$, this left-boundary condition implies either $E_{m-1}(k)$ or that $m-1$ carries a discrepancy followed by $k$ consecutive common sites. Deterministically, in any block of $M$ consecutive integers at most $1+M/(k+1)$ positions can carry a discrepancy followed by $k$ consecutive common sites. The symmetric bound holds at the right boundary $n+1$. Averaging $m$ uniformly over $[-2M,-M-1]$ and $n$ uniformly over $[M+1,2M]$, the contribution of $E_{m-1}(k)$ and $E_{n-k+1}(k)$ vanishes as $M\to\infty$ by~\eqref{eq:summable-pairs}. Hence the average expected rate of positive increments of $g_{m,n}$ has $\limsup_{M\to\infty}$ at most $2/(k+1)$. By stationarity, the average expected rate of negative increments of $g_{m,n}$ has the same upper bound.
+
+Now fix a finite interval $I$ and suppose $g_I\ge 3$. Choose the first discrepancy in $I$ and the first discrepancy after the third sign change in $I$; these two markers have opposite signs. Over a unit time interval, freeze both markers by suppressing their incident arrows (and the sink if at a marker), suppress killing strictly between them, and sort both binary strings strictly between the markers by prescribed sweeps. After sorting, all surviving interior discrepancies share a single sign, so the number of sign changes between the two markers drops from $3$ to $1$, isolated from all exterior events. This schedule has conditional probability at least $p(I,\kappa)>0$. Therefore for every $[m,n]\supset I$, the expected total decrease of $g_{m,n}$ per unit time is at least $2p(I,\kappa)\Pb(g_I\ge 3)$. Averaging over $m,n$, sending $M\to\infty$, and then sending $k\to\infty$ forces $\Pb(g_I\ge 3)=0$. Exhausting $\Z$ by finite intervals $I$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Eventual order at the ends of an ergodic joining]\label{lem:end-order}
+Let $\mu$ and $\nu$ be two extremal invariant laws of~\eqref{eq:generator}.
+\begin{enumerate}
+ \item There exists a time-ergodic stationary shared-sink basic joining $(\eta,\xi)$ with marginals $\mu$ and $\nu$.
+ \item At each spatial end ($-\infty$ and $+\infty$), there is a deterministic direction ($\eta\ge\xi$ or $\eta\le\xi$) that holds outside a finite random set almost surely.
+ \item In particular, if $\nu$ has pure Bernoulli tail $v$ at a given end, then the mixing measure of $\mu$ at that end is supported either on $[0,v]$ or on $[v,1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The set of stationary shared-sink basic joinings with marginals $\mu$ and $\nu$ is nonempty (by time averaging from $\mu\otimes\nu$), compact, and convex; choose an extreme point $\Gamma$. If $\Gamma=p\Gamma_1+(1-p)\Gamma_2$ for stationary coupled laws $\Gamma_1,\Gamma_2$, extremality of $\mu$ and $\nu$ forces both $\Gamma_1$ and $\Gamma_2$ to have marginals $\mu$ and $\nu$, so $\Gamma_1=\Gamma_2=\Gamma$. Thus $\Gamma$ is extreme among all invariant laws of the coupled process, so its stationary Markov realization is time-ergodic.
+
+(2) Fix a spatial end, say $+\infty$. In any bounded time interval, only finitely many crossings of $(0,1)$, killings at $0$, and global annihilations occur almost surely (the last because the expected global annihilation count is at most~$1$ per unit time). Hence the events $\{\sum_{x\ge 1}U_x=\infty\}$ and $\{\sum_{x\ge 1}V_x=\infty\}$ are time-invariant modulo null sets, so each has probability $0$ or $1$ by ergodicity. Lemma~\ref{lem:sign-changes} prevents both from holding simultaneously, so at least one of $U,V$ is finite on $[1,\infty)$ almost surely. The same holds on $(-\infty,0]$.
+
+(3) If, say, $\eta\ge\xi$ outside a finite random set near $+\infty$, then for any fixed finite window its translate to $+\infty$ eventually avoids that exception set, so the inequality passes to the individual-translate limit. Comparing empirical densities over long windows in the limiting Bernoulli mixtures forces the mixing measure of $\mu$ to be supported on $[v,1]$ (and on $[0,v]$ in the opposite direction).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification} (exhaustion)]
+We prove parts~(1) and~(2), part~(3) except strict monotonicity of $s$, and part~(4) except uniqueness of $\mu_{1/2}$; the remaining two assertions are proved in Theorem~\ref{thm:strict}. Part~(1) is Theorem~\ref{thm:tail-mixtures}(1). Let $\mu$ be any extremal invariant measure of~\eqref{eq:generator}, with upstream and downstream mixing measures $\sigma_-$ and $\sigma_+$.
+
+\emph{Upstream purity.} By Proposition~\ref{prop:lambda-b}(4), $\sigma_-$ is supported on $[0,A(1)]$. Every density $v\in[0,A(1)]$ is attained as the pure upstream density of an extremal reference law: $\delta_{\mathbf{0}}$ for $v=0$, $\mu_v$ for $v\in(0,1/2]$, and $\lambda_b$ for $v\in(1/2,A(1)]$ (since $A\colon[b_c,1]\to[1/2,A(1)]$ is continuous with $A(b_c)=1/2$ by Proposition~\ref{prop:lambda-b}(3)). By Lemma~\ref{lem:end-order}(3), no reference density can lie strictly between two points in the support of $\sigma_-$. Hence $\sigma_-$ is a point mass $\delta_a$ for some $a\in[0,A(1)]$.
+
+\emph{Downstream purity.} Every density in $[0,s_*]\cup(b_c,1]$ is attained as the pure downstream density of an extremal reference law ($\delta_{\mathbf{0}}$, $\mu_a$ by continuity of $s$ in Proposition~\ref{prop:capacity}(1), and $\lambda_b$ for $b\in(b_c,1]$). By Lemma~\ref{lem:end-order}(3), if $\sigma_+$ is not a point mass, its support must be contained in $[s_*,b_c]$. On $[s_*,b_c]$ we have $f(r)\ge C=f(s_*)=f(b_c)$ with strict inequality on $(s_*,b_c)$. Since $J_+(\mu)=\int f(r)\,\sigma_+(dr)\le C$ by Proposition~\ref{prop:capacity}(2), any nondegenerate $\sigma_+$ must charge both endpoints $s_*$ and $b_c$ (and nothing else) and satisfy $J_+(\mu)=C$.
+
+To exclude this candidate, couple $\eta\sim\mu$ with $\xi\sim\mu_{1/2}$ in a time-ergodic stationary shared-sink basic joining (Lemma~\ref{lem:end-order}(1)). Because $\sigma_+$ charges $b_c>s_*$, the mean downstream density of $\eta$ strictly exceeds $s_*$, so the deterministic eventual order at $+\infty$ must be $\eta\ge\xi$. Let $Q_U(i)$ be the expected net rightward transport of $U$ discrepancies across $(i,i+1)$; it is bounded and nonincreasing on $\Z$. When eventual order $\eta\ge\xi$ holds at an end, $\Pb(V_i=1)\to 0$ there, so $Q_U$ converges to the difference of ordinary currents at that end; when eventual order $\eta\le\xi$ holds, $Q_U$ converges to~$0$. Thus $Q_U(+\infty)=J_+(\mu)-C=0$, while at $-\infty$ either $Q_U(-\infty)=0$ or $Q_U(-\infty)=J_-(\mu)-1/4\le 0$. Monotonicity of $Q_U$ forces $Q_U\equiv 0$ everywhere, hence zero annihilation rates on all bonds and $\Pb(U_0=1)=0$. Finite-interval sorting rules out coexistence of $U$ and $V$. Since $\xi\sim\mu_{1/2}$ has infinitely many particles on $(-\infty,0]$ almost surely, Lemma~\ref{lem:transport}(2) gives $\eta\le\xi$ almost surely, contradicting the strictly larger downstream mean density of $\eta$. Thus $\sigma_+=\delta_b$ is a point mass.
+
+\emph{Completion of the list.} Every extremal invariant law $\mu$ therefore has pure Bernoulli tails $(a,b)$. If $a>0$, Proposition~\ref{prop:pure-list} shows that $\mu$ is one of $\mu_a$, $\lambda_b$, or $\theta_{a,b}$ with $(a,b)$ satisfying~\eqref{eq:admissible}. If $a=0$, then $J_-(\mu)=0$, so Proposition~\ref{prop:zero-current}(2) shows that $\mu$ is either $\delta_{\mathbf{0}}$ or $\delta^{\mathrm{step}}_m$ for some $m\ge 1$ (each absorbing state is extremal). Because $\{0,1\}^{\Z}$ is compact metrizable and $(S_t)$ is Feller, the Choquet / ergodic decomposition represents every invariant probability measure as a mixture of these extremals.
+\end{proof}
+
+\section{Strict transmission and uniqueness of the capacity maximizer}\label{sec:strict}
+
+We now complete the remaining assertions of Theorem~\ref{thm:classification}(3)--(4).
+
+\begin{theorem}[Strict monotonicity of $s$ and unique capacity maximizer]\label{thm:strict}
+For every $\kappa>0$, the downstream density $s(a)$ is strictly increasing on $[0,1/2]$. Consequently, $\mu_{1/2}$ is the unique invariant probability measure achieving $J_+(\mu)=C$.
+\end{theorem}
+
+\begin{proof}
+For $a=0$, $s(0)=0<s(a')$ for all $a'\in(0,1/2]$ by Proposition~\ref{prop:mu-a}. Fix $0<a<a'<1/2$ and suppose for contradiction that $s(a)=s(a')$. Let $(L_t,U_t)$ be a stationary ordered shared-sink basic joining of $\mu_a$ and $\mu_{a'}$. Since $\mu_{a'}\le\nu_{a'}$, glue this joining to a stationary ordered coupling of $\mu_{a'}$ below homogeneous $\nu_{a'}$ (with common arrows) and time-average to obtain a stationary ordered triple $(L_t,U_t,\zeta_t)$ with $L_t\le U_t\le\zeta_t$, where $\zeta_t$ is homogeneous TASEP in equilibrium $\nu_{a'}$.
+
+Under $s(a)=s(a')$, the expected discrepancy occupation $\E[U_x-L_x] = \E_{\mu_{a'}}[\eta_x]-\E_{\mu_a}[\eta_x]$ tends to~$0$ as $x\to+\infty$, and the net signed discrepancy current across $(0,1)$ has mean $J_+(\mu_{a'})-J_+(\mu_a)=0$. On the other hand,~\eqref{eq:sink-balance} gives
+\[
+ \kappa\,\Pb(U_0>L_0) = J_-(\mu_{a'}) - J_-(\mu_a) = f(a') - f(a) > 0.
+\]
+Label the $(U-L)$-discrepancies without letting them overtake one another. Conditional on $\{U_0(0)>L_0(0)\}$, follow the label $X(t)$ starting at $X(0)=0$ until it is killed at $0$. In a separate homogeneous TASEP driven by the same future arrows, take initial configuration $\xi(0)$ obtained from $\zeta(0)$ by forcing $\xi_0(0)=1$, and place a single second-class particle $Y(t)$ at $Y(0)=0$. Then $U_t\le\xi_t$ for all $t\ge 0$.
+
+We claim that $X(t)\ge Y(t)$ for all $t$ before $X$ is killed. Indeed, if $X(t-)=Y(t-)=z$: a rightward jump of $Y$ requires $\xi_{z+1}(t-)=0$, hence $U_{z+1}(t-)=0$, so $X$ also jumps right; a leftward move of $X$ requires $L_{z-1}(t-)=1$, hence $\xi_{z-1}(t-)=1$, so $Y$ also moves left. If $X(t-)=Y(t-)+1=z+1$, the two labels cannot exchange positions at a single ring on $(z,z+1)$ because $U_{z+1}(t-)=1$ implies $\xi_{z+1}(t-)=1$, blocking $Y$ from jumping right. Thus $X(t)\ge Y(t)$ holds until killing.
+
+Under the marginal law of $\zeta(0)\sim\nu_{a'}$ (with site $0$ set to~$1$) and the homogeneous arrows, the second-class particle $Y(t)$ has almost-sure speed $1-2a'>0$~\cite[Proposition~7.3]{Fer18}, so its last visit $\tau_* = \sup\{t\ge 0 : Y(t)\le 0\}$ is finite almost surely. This full-probability event persists upon conditioning on $\{U_0(0)>L_0(0)\}$ (which has positive probability). Conditional on the initial triple and the entire trajectory of ordinary arrows, the independent future killing clock has strictly positive probability $e^{-\kappa(\tau_*+1)}$ of remaining silent throughout $[0,\tau_*+1]$. On that event, $X$ survives through $\tau_*+1$, satisfies $X(t)\ge Y(t)\ge 1$ for all $t>\tau_*$, and hence never returns to $(-\infty,0]$ after $\tau_*$.
+
+Call a rightward crossing of $(0,1)$ by a $(U-L)$-discrepancy \emph{final} if that label never returns to $(-\infty,0]$ thereafter. This defines a stationary point process of crossing times; by the preceding paragraph it has strictly positive intensity $\gamma>0$ (and $\gamma\le 1$). Let $V(t)$ be the number of $(U-L)$-labels initially on $[1,\infty)$ that visit site~$0$ by time $t$. For initial sites $1\le i\le 4t$, $\sum_{i=1}^{\lfloor 4t\rfloor}\E[U_i-L_i] = o(t)$ because $\E[U_i-L_i]\to 0$. For $i>4t$, since each label's total jump rate (left or right) is at most $2$ conditional on the initial state, the probability of reaching $0$ by time $t$ is at most $\Pb(\mathrm{Poisson}(2t)\ge i)$, whose sum over $i>4t$ is exponentially small in $t$. Hence $\E[V(t)]=o(t)$.
+
+Pathwise, the net rightward discrepancy transport across $(0,1)$ on $[0,t]$ is at least the number of final crossings in $[0,t]$ minus $V(t)$: every label starting on $(-\infty,0]$ with a final crossing in $[0,t]$ is still on $[1,\infty)$ at time $t$ (contributing $+1$), while any label starting on $[1,\infty)$ can contribute a net loss or a final crossing only if it visits $0$ by time $t$ (and cannot both have a final crossing and be absent from $[1,\infty)$ at time $t$). Taking expectations and dividing by $t$ yields $0 \ge \gamma - o(1)$, a contradiction.
+
+Thus $s(a)<s(a')$ for $0\le a<a'<1/2$. For $a'=1/2$, choosing any intermediate $a''\in(a,1/2)$ gives $s(a)<s(a'')\le s(1/2)$. Hence among all extremal invariant laws in Theorem~\ref{thm:classification}(2), $\mu_{1/2}$ is the only one with $J_+=C$: $\mu_a$ ($a<1/2$) has $f(s(a))<C$, while $\lambda_b$ and $\theta_{a,b}$ ($b>b_c$) have $f(b)<C$, and zero-input laws have $J_+=0$. By the extremal decomposition, $\mu_{1/2}$ is the unique maximizer of $J_+$ among all invariant probability measures.
+\end{proof}
+
+\section{Finite-volume reservoir selection}\label{sec:reservoirs}
+
+We prove Theorem~\ref{thm:reservoirs}. Recall that $\pi^n_{\alpha,b}$ denotes the unique stationary law of the killed chain on $[-n,n]$ with entry rate $\alpha\in(0,1]$ at $-n$ and exit rate $1-b$ ($0\le b\le 1$) at $n$. Every subsequential local weak limit of $\pi^n_{\alpha,b}$ as $n\to\infty$ is invariant for~\eqref{eq:generator} because the generator on any fixed cylinder function agrees once $[-n,n]$ contains its neighborhood. Moreover, the finite-volume currents are constant on each side of $0$ and satisfy
+\begin{equation}\label{eq:finite-currents}
+ J_-(\pi^n_{\alpha,b}) = \alpha\,\Pb_{\pi^n_{\alpha,b}}(\eta_{-n}=0), \qquad
+ J_+(\pi^n_{\alpha,b}) = (1-b)\,\Pb_{\pi^n_{\alpha,b}}(\eta_n=1),
+\end{equation}
+and both converge along any locally convergent subsequence (by evaluating on the fixed bonds $(-1,0)$ and $(0,1)$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:reservoirs}]
+\emph{Step 1: Matched reservoirs $\alpha=b=t\in[0,1]$.} Write $E^n_t = \pi^n_{t,t}$ (with $E^n_0 = \delta_{\mathbf{0}}$). By monotonicity in the boundary rates, $E^n_t$ is increasing in $t$ and dominated by the unkilled open-chain equilibrium $\nu_t|_{[-n,n]}$. For $t\le 1/2$,~\eqref{eq:finite-currents} and domination by $\nu_t$ give $J_-(E^n_t)\ge f(t)$, so every subsequential limit $\theta$ obeys $\theta\le\nu_t$ and $J_-(\theta)\ge f(t)$, forcing $\theta=\mu_t$ by Proposition~\ref{prop:mu-a}.
+
+For $t\ge 1/2$, every subsequential limit $\theta$ satisfies $\mu_{1/2}\le\theta\le\nu_t$, so its downstream mixing variable $R$ lies in $[s_*,t]$ almost surely, and~\eqref{eq:finite-currents} with domination by $\nu_t$ gives $J_+(\theta)\le f(t)$. If $t\in[1/2,b_c]$, then $f(R)\ge C$, so Proposition~\ref{prop:capacity}(2) gives $J_+(\theta)=C$; then $\theta\ge\mu_{1/2}$ and~\eqref{eq:sink-balance} give $J_-(\theta)=1/4$ and $\E_\theta[\eta_0]=\E_{\mu_{1/2}}[\eta_0]$, forcing $\theta=\mu_{1/2}$ by Lemma~\ref{lem:transport}(2). If $t\in(b_c,1]$, strict concavity of $f$ on $[s_*,t]$ and $\E[f(R)]\le f(t)$ force $R=t$ almost surely. Moreover, the upstream mixing measure of $\theta$ is supported on $[1/2,1]$ since $\theta\ge\mu_{1/2}$. Decomposing $\theta$ into the extremals of Theorem~\ref{thm:classification}(2), every component must have pure downstream density $t$ and upstream density in $[1/2,1]$, leaving only $\lambda_t$. Thus $E^n_t\to \mu_t$ ($t\le 1/2$), $\mu_{1/2}$ ($1/2\le t\le b_c$), and $\lambda_t$ ($b_c<t\le 1$).
+
+\emph{Step 2: Mismatched reservoirs $\alpha\le b$.} Set $L^n=E^n_\alpha$, $M^n=\pi^n_{\alpha,b}$, and $U^n=E^n_b$. Monotonicity in boundary rates gives $L^n\le M^n\le U^n$. Because $M^n$ and $L^n$ share the entry rate $\alpha$,~\eqref{eq:finite-currents} yields $J_-(M^n)\le J_-(L^n)$; because $M^n$ and $U^n$ share the exit rate $1-b$, $J_+(M^n)\le J_+(U^n)$. Let $M$ be any subsequential local limit of $M^n$, and let $L,U$ be the limits of $L^n,U^n$ from Step~1. Then $L\le M\le U$, $J_-(M)\le J_-(L)$, and $J_+(M)\le J_+(U)$. Using~\eqref{eq:sink-balance} together with $\E_L[\eta_0]\le\E_M[\eta_0]\le\E_U[\eta_0]$ yields the cross-bounds $J_-(M)=J_+(M)+\kappa\E_M[\eta_0]\le J_+(U)+\kappa\E_U[\eta_0]=J_-(U)$ and symmetrically $J_+(M)\le J_+(L)$. Hence
+\begin{equation}\label{eq:min-currents}
+ J_-(M) \le \min\big(J_-(L),\,J_-(U)\big), \qquad
+ J_+(M) \le \min\big(J_+(L),\,J_+(U)\big).
+\end{equation}
+On each spatial end, $L\le M\le U$ confines the mixing distribution of $M$ to the closed interval between the pure tail densities of $L$ and $U$. By concavity of $f$, the reverse inequalities hold in~\eqref{eq:min-currents}, so both are equalities.
+
+Notice that if $J_+(L)\le J_+(U)$, then $J_+(M)=J_+(L)$ while $J_-(M)\le J_-(L)$ and $M\ge L$; by~\eqref{eq:sink-balance}, $\E_M[\eta_0]=\E_L[\eta_0]$, so Lemma~\ref{lem:transport}(2) forces $M=L$. Symmetrically, if $J_-(U)\le J_-(L)$, then $J_-(M)=J_-(U)$, $J_+(M)\le J_+(U)$, and $M\le U$ force $\E_M[\eta_0]=\E_U[\eta_0]$ and hence $M=U$. In the strict remaining case $J_+(U)<J_+(L)$ and $J_-(L)<J_-(U)$, strict concavity of $f$ on each tail interval forces the upstream mixing law of $M$ to concentrate at the upstream density of $L$ and the downstream mixing law of $M$ to concentrate at the downstream density of $U$; Theorem~\ref{thm:two-tail}(1) then identifies $M$.
+
+Let us check the cases with $\alpha\le b$:
+\begin{itemize}
+ \item If $b\le b_c$ and $\alpha\le 1/2$, then $L=\mu_\alpha$ and $U=\mu_{\min(b,1/2)}$, so $J_+(L)\le J_+(U)$ and $M=L=\mu_\alpha$.
+ \item If $b>b_c$ and $\alpha<1/2$, then $L=\mu_\alpha$ and $U=\lambda_b$ are distinct ordered laws, so $\E_U[\eta_0]>\E_L[\eta_0]$ (equality at $0$ would force $L=U$ by Lemma~\ref{lem:transport}(2)), whence $D_- - D_+ = (J_-(U)-J_-(L))-(J_+(U)-J_+(L)) = \kappa(\E_U[\eta_0]-\E_L[\eta_0])>0$. Thus $D_+\ge 0$ means $J_+(L)\le J_+(U)$ (giving $M=\mu_\alpha$), $D_-\le 0$ means $J_-(U)\le J_-(L)$ (giving $M=\lambda_b$), and $D_+<0<D_-$ gives the strict case $M=\theta_{\alpha,b}$.
+ \item If $b>b_c$ and $\alpha=1/2$, then $L=\mu_{1/2}$ and $U=\lambda_b$, so $J_-(U)=f(A(b))\le 1/4=J_-(L)$, giving $M=\lambda_b$.
+\end{itemize}
+
+\emph{Step 3: Reversed low reservoirs $b<\alpha\le 1/2$.} Here $\pi^n_{\alpha,b}\le E^n_\alpha$ with the same entry rate $\alpha$, so $J_-(\pi^n_{\alpha,b})\ge J_-(E^n_\alpha)\ge f(\alpha)$. Every subsequential limit is dominated by $\nu_\alpha$ with $J_-\ge f(\alpha)$, hence equals $\mu_\alpha$ by Proposition~\ref{prop:mu-a}.
+
+\emph{Step 4: Remaining high entrance rates $\alpha\ge 1/2$.} If $b\le b_c$, monotonicity squeezes $\pi^n_{\alpha,b}$ between $\pi^n_{1/2,0}$ and $\pi^n_{1,b_c}$. By Step~3, $\pi^n_{1/2,0}\to\mu_{1/2}$. Meanwhile $\pi^n_{1,b_c}\ge E^n_{b_c}$ with the same exit rate $1-b_c$, so any subsequential limit $\theta$ of $\pi^n_{1,b_c}$ obeys $\theta\ge\mu_{1/2}$ and $J_+(\theta)\ge J_+(\mu_{1/2})=C$; capacity forces $J_+(\theta)=C$, whence $J_-(\theta)=1/4$ and $\theta=\mu_{1/2}$ as in Step~1. Thus $\pi^n_{\alpha,b}\to\mu_{1/2}$.
+
+If $b>b_c$ and $\alpha\ge 1/2$, monotonicity squeezes $\pi^n_{\alpha,b}$ between $\pi^n_{1/2,b}$ and $\pi^n_{1,b}$. By Step~2, $\pi^n_{1/2,b}\to\lambda_b$. Meanwhile $\pi^n_{1,b}\ge E^n_b$ with the same exit rate $1-b$, so any subsequential limit $\theta$ of $\pi^n_{1,b}$ satisfies $\theta\ge\lambda_b$ and $J_+(\theta)\ge J_+(\lambda_b)=f(b)$. Its downstream mixing densities lie in $[b,1]$, where $f$ is strictly decreasing, forcing pure downstream density $b$, and its upstream mixing densities lie in $[A(b),1]$. By the extremal decomposition (Theorem~\ref{thm:classification}(2)), the only extremal with downstream density $b>b_c$ and upstream density at least $A(b)$ is $\lambda_b$. Hence $\pi^n_{1,b}\to\lambda_b$, and therefore $\pi^n_{\alpha,b}\to\lambda_b$.
+\end{proof}
+
+\begin{remark}
+Equivalently, if $F(t)$ denotes either the incoming current $J_-(E_t)$ or the outgoing current $J_+(E_t)$ of the matched-reservoir limit $E_t = \lim_{n\to\infty} E^n_t$, then $F$ is nondecreasing on $[0,1/2]$, constant on $[1/2,b_c]$, and nonincreasing on $[b_c,1]$. Theorem~\ref{thm:reservoirs} implies that the selected current equals $\min_{\alpha\le t\le b}F(t)$ when $\alpha\le b$ and $\max_{b\le t\le\alpha}F(t)$ when $b\le\alpha$, with $J_-$ and $J_+$ attaining their respective minima at distinct endpoints precisely in the two-input phase $\theta_{\alpha,b}$.
+\end{remark}
+
+\section{Upstream boundary layer and dilute expansions}\label{sec:dilute}
+
+We prove Theorem~\ref{thm:dilute} in three propositions.
+
+\begin{proposition}[Upstream envelope via open-TASEP matrix ansatz]\label{prop:envelope}
+Let $C_0=2/\sqrt{\pi}$. For all $\kappa>0$, $\alpha\in(0,1/2]$, and $m\ge 0$,
+\begin{equation}\label{eq:envelope-bound}
+ \alpha - \E_{\mu_\alpha}[\eta_{-1-m}] \le \frac{C_0\,\alpha^2[4\alpha(1-\alpha)]^m}{\sqrt{m+1}}.
+\end{equation}
+Consequently, on any finite upstream window $W\subset(-\infty,-1-m]$, the total variation distance between $\mu_\alpha|_W$ and $\nu_\alpha|_W$ is at most $|W|\,C_0\alpha^2[4\alpha(1-\alpha)]^m/\sqrt{m+1}$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $\alpha\in(0,1/2)$. Restrict the finite-volume open chain $\pi^L_{\alpha,\alpha}$ on $[-L,L]$ to $[-L,-1]$. Define a smaller process on $[-L,-1]$ with the same entry rate $\alpha$ at $-L$ and ordinary interior jumps, except that every attempted arrow from $-1$ to $0$ extracts the particle at $-1$ unconditionally (exit rate~$1$). By attractiveness, the stationary law of this open TASEP with entry $\alpha$ and exit $1$ is stochastically below the restriction of $\pi^L_{\alpha,\alpha}$ to $[-L,-1]$. As $L\to\infty$, $\pi^L_{\alpha,\alpha}\to\mu_\alpha$ (Theorem~\ref{thm:reservoirs}), so $\E_{\mu_\alpha}[\eta_{-1-m}]\ge p_m$, where $p_m$ is the infinite-volume stationary density at distance $m$ from the exit of open TASEP with entry $\alpha$ and exit~$1$.
+
+We compute $p_m$ from the matrix-product representation of Derrida, Evans, Hakim, and Pasquier~\cite{DEHP93}. Set $z=(1-\alpha)/\alpha>1$ and $\lambda = 2+z+z^{-1} = 1/[\alpha(1-\alpha)]>4$. On indices $j\ge 0$, let $S$ be the upper shift matrix ($S_{j,j+1}=1$), and define $D=I+S$, $E=I+S^\top$, $C=D+E$. Then $DE=C$. Taking the column vector $V=e_0$ and the row vector $W_j=z^j$ ($j\ge 0$) gives $DV=V$ and $WE = \alpha^{-1}W$. Thus stationary configuration weights on $[-L,-1]$ are proportional to $W X_{-L}\cdots X_{-1} V$ with $X_x=D$ for occupied and $X_x=E$ for vacant sites, and every product acting on $V$ has finite support.
+
+Define the row vector $\ell_j = z^j - z^{-j-2}$ ($j\ge 0$, with $\ell_{-1}=0$). Direct computation gives $\ell C = \lambda\ell$. Since $0\le (W-\ell)_j = z^{-j-2}\le z^{-2}$, every column of $C$ sums to at most $4$, and $\lambda>4$, we have $\lambda^{-t} W C^t\to \ell$ entrywise on finite-support vectors as $t\to\infty$. Sending $L\to\infty$ therefore yields
+\[
+ p_m = \frac{\ell D C^m V}{\lambda^{m+1}\ell_0}.
+\]
+Using $(\ell D)_j = \ell_j + \ell_{j-1}$ and $\lambda\alpha = 1+z^{-1}$, a direct calculation gives
+\[
+ (\ell D - \lambda\alpha\ell)_j = -(z-z^{-1})z^{-j-2} \qquad (j\ge 0).
+\]
+Since $\ell_0 = 1-z^{-2} = z^{-1}(z-z^{-1})$ and $(z\lambda)^{-1}=\alpha^2$, dividing by $\lambda^{m+1}\ell_0$ yields the exact deficit identity
+\begin{equation}\label{eq:exact-deficit}
+ \alpha - p_m = \alpha^2 \lambda^{-m}\sum_{j\ge 0} z^{-j}(C^m)_{j,0}
+ = \alpha^2[4\alpha(1-\alpha)]^m \sum_{j\ge 0} z^{-j}\big((C/4)^m\big)_{j,0}.
+\end{equation}
+The matrix $C/4$ is the substochastic transition kernel of a lazy simple symmetric random walk on $\{0,1,2,\dots\}$ (step probabilities $1/4,1/2,1/4$) killed upon hitting $-1$. Because $z^{-j}\le 1$, the sum in~\eqref{eq:exact-deficit} is bounded by the $m$-step survival probability $\sum_{j\ge 0}((C/4)^m)_{j,0}$. By reflection at $-1$, this survival probability equals $\Pb(S_m=0)+\Pb(S_m=1)$ for the unrestricted lazy walk $S_m$ started at $0$; since $S_m+m\sim\mathrm{Binomial}(2m,1/2)$, $\Pb(S_m=0)+\Pb(S_m=1)=\frac{2m+1}{m+1}\binom{2m}{m}4^{-m}$, and $\binom{2m}{m}4^{-m}\le(\pi(m+1/4))^{-1/2}$ gives the bound $(2m+1)/\sqrt{\pi(m+1)(m+1/4)}\cdot(m+1)^{-1/2}\le C_0/\sqrt{m+1}$, because $(2m+1)^2\le 4(m+1)(m+1/4)$. This proves~\eqref{eq:envelope-bound} for $\alpha\in(0,1/2)$.
+
+Since $\mu_\alpha\le\nu_\alpha$, coupling them in stochastic order shows that the probability of a discrepancy on $W$ is at most $\sum_{x\in W}(\alpha-\E_{\mu_\alpha}[\eta_x])$, giving the total variation bound. Finally, as $\alpha\uparrow 1/2$, the increasing laws $\mu_\alpha$ converge to a stationary law dominated by $\nu_{1/2}$ with incoming current $1/4$, which must be $\mu_{1/2}$ by Proposition~\ref{prop:mu-a}. Passing $\alpha\uparrow 1/2$ in~\eqref{eq:envelope-bound} extends both bounds to $\alpha=1/2$.
+\end{proof}
+
+\begin{proposition}[Two-particle coefficient]\label{prop:b-kappa}
+Fix $\kappa>0$. For $\mu^{(\alpha)}=\mu_\alpha$ ($\alpha\downarrow 0$), which by Proposition~\ref{prop:mu-a} is the only stationary law with $\mu\le\nu_\alpha$ and $J_-(\mu)=f(\alpha)$, equations~\eqref{eq:two-particle} and~\eqref{eq:current-quad} hold.
+\end{proposition}
+
+\begin{proof}
+Write $m_\alpha(i,j)=\E_{\mu^{(\alpha)}}[\eta_i\eta_j]$ for $i<j$. By domination, $0\le m_\alpha(i,j)\le\alpha^2$. Along any sequence $\alpha\downarrow 0$, extract a diagonal subsequence such that $m_\alpha(i,j)/\alpha^2\to u(i,j)\in[0,1]$ for all $i<j$. Applying stationarity to $\eta_i\eta_j$ and using $\E[\eta_x\eta_y\eta_z]\le\alpha^3$ for distinct $x,y,z$ gives the limiting harmonic system:
+\begin{align*}
+ 0 &= u(i-1,j) + u(i,j-1) - 2u(i,j) - \kappa\1_{\{0\in\{i,j\}\}}u(i,j) && (j>i+1),\\
+ 0 &= u(i-1,j) - u(i,j) - \kappa\1_{\{0\in\{i,j\}\}}u(i,j) && (j=i+1).
+\end{align*}
+Thus $u$ is harmonic for two left-moving exclusion walkers killed at rate $\kappa$ whenever either occupies $0$, with value~$0$ upon killing.
+
+On the upstream wedge $i<j\le -1$, there is no killing. In the embedded discrete-time jump chain, the sum $i+j$ decreases by~$1$ at each jump while the gap $g=j-i-1\ge 0$ performs a simple symmetric random walk reflected at~$0$, whose $n$-step law from $g$ is that of $|g+S_n|$ for an unrestricted simple symmetric walk $S_n$. Given any two starting pairs $(i_1,j_1)$ and $(i_2,j_2)$ in the wedge, run the two chains for $n_1,n_2$ steps differing by $(i_1+j_1)-(i_2+j_2)$ so that the final position sums coincide. Because $j-i-1\equiv i+j-1\pmod{2}$, the two unfolded laws $g_1+S_{n_1}$ and $g_2+S_{n_2}$ have the same parity, so their total variation distance tends to~$0$ as $n_1,n_2\to\infty$ (shifting a binomial walk by $2$ changes total variation by at most its peak mass $O(n^{-1/2})$). Folding $|\cdot|$ does not increase total variation, and the sum and gap determine the ordered pair. Since $u$ is bounded and harmonic, $u$ takes a constant value $c\in[0,1]$ on the entire wedge $i<j\le -1$.
+
+To show $c=1$, couple $\eta\sim\mu^{(\alpha)}$ below $\xi\sim\nu_\alpha$. For every $x<0$, $\E[\xi_x-\eta_x]\le \alpha - J_- = \alpha^2$ (since $j_x\le\E[\eta_x]$). Fix any set $F$ of $m\ge 2$ negative sites. If $\xi$ has at most two particles in $F$, the number of pairs lost from $\xi$ to $\eta$ in $F$ is at most the number of particles lost in $F$; the event of three or more $\xi$-particles in $F$ has probability $O_m(\alpha^3)$. Hence
+\[
+ \sum_{\substack{i,j\in F\\ i<j}} \big(\alpha^2 - m_\alpha(i,j)\big) \le m\alpha^2 + O_m(\alpha^3).
+\]
+Dividing by $\alpha^2$ and passing to the subsequential limit gives $\binom{m}{2}(1-c)\le m$; sending $m\to\infty$ forces $c=1$.
+
+Now start the two walkers at $(0,1)$ and stop at the first time both are strictly negative or killing occurs, which is finite almost surely. Optional stopping yields $u(0,1)$ equal to the survival probability. First, the left walker must jump from $0$ to $-1$ before killing, with probability $(1+\kappa)^{-1}$. From $(-1,1)$, the two independent rate-$1$ clocks give two equally likely branches: with probability $1/2$ the left walker jumps to $-2$ first, after which the right walker reaches $0$ unblocked and clears $0$ with probability $(1+\kappa)^{-1}$; with probability $1/2$ the right walker reaches $0$ first, is blocked by the left walker at $-1$, must survive until the left walker jumps to $-2$ (probability $(1+\kappa)^{-1}$), and then clears $0$ (probability $(1+\kappa)^{-1}$). Multiplying gives
+\[
+ u(0,1) = \frac{1}{1+\kappa}\cdot\frac{1}{2}\left(\frac{1}{1+\kappa}+\frac{1}{(1+\kappa)^2}\right) = \frac{2+\kappa}{2(1+\kappa)^3} = b_\kappa.
+\]
+Since every subsequence gives the same limit $b_\kappa$,~\eqref{eq:two-particle} holds, and~\eqref{eq:current-quad} follows from~\eqref{eq:sink-balance}.
+\end{proof}
+
+\begin{proposition}[Arbitrary-order dilute hierarchy and cubic current]\label{prop:hierarchy}
+For every finite nonempty set $A\subset\Z$ of size $k=|A|$ and every integer $q\ge k$, $m_\alpha(A)$ under $\mu_\alpha$ admits a unique asymptotic expansion through order $\alpha^q$ as $\alpha\downarrow 0$, with remainder $O_{A,q}(\alpha^{q+1})$ and leading term $\alpha^k g(A)$. At $\kappa=1$, the cubic coefficient of $m_\alpha(\{0,1\})$ is $-5705/18432$, giving~\eqref{eq:current-cubic}; the corresponding cubic coefficients of $J_+(\mu_\alpha)$ at $\kappa=1/3$ and $\kappa=4$ are $4206537/32112640$ and $75247/1968750$, respectively.
+\end{proposition}
+
+\begin{proof}
+Partition a finite nonempty set $A\subset\Z$ into its maximal contiguous runs $[l,r]$. Applying $\E_{\mu_\alpha}[\mathcal{L}\prod_{i\in A}\eta_i]=0$, the left entry into a run $[l,r]$ contributes $m_\alpha((A\setminus\{l\})\cup\{l-1\})-m_\alpha(A\cup\{l-1\})$ and the right exit contributes $-m_\alpha(A)+m_\alpha(A\cup\{r+1\})$. Writing $L_k$ for the generator of $k$ left-moving exclusion walkers and $K(A)=\kappa\1_{\{0\in A\}}$, we obtain the exact stationary hierarchy
+\begin{equation}\label{eq:hierarchy}
+ (L_k - K)m_\alpha(A) = -S_\alpha(A), \qquad
+ S_\alpha(A) = \sum_{\text{runs }[l,r]\text{ of }A}\big[m_\alpha(A\cup\{r+1\}) - m_\alpha(A\cup\{l-1\})\big].
+\end{equation}
+
+Fix $q\ge k$ and set $H=-q-1$. Let $B_t$ be the $k$-walker exclusion process started at $A$, killed at rate $\kappa$ while $0\in B_t$, and let $\tau$ be the first time that either $\max B_t\le H$ or killing occurs. Whenever $\max B\le H$, Proposition~\ref{prop:envelope} (with $m=q$) bounds $|m_\alpha(B)-\alpha^k|\le k C_0\alpha^2[4\alpha(1-\alpha)]^q/\sqrt{q+1} = O_q(\alpha^{q+1})$, uniformly in $B$.
+
+For any $R\in\Z$, we bound $\E_A[\tau]$ uniformly over all $k$-sets $A$ with $\max A\le R$. In the unkilled $k$-walker process, assign the $i$-th walker from the left the goal $H-k+i$ ($i=1,\dots,k$) and ignore any walker once it is at or left of its goal. A walker at or left of its goal cannot block a required jump of the next walker, whose goal is one site higher. Thus while some walker remains strictly above its goal, at least one required leftward jump has rate~$1$. Since at most $k\max(R-H+k,0)$ required jumps are needed in total, $\E_A[\tau]\le k\max(R-H+k,0)$, and killing only shortens $\tau$.
+
+Setting $m_\alpha=0$ after killing, the stopped-generator identity for~\eqref{eq:hierarchy} gives
+\begin{equation}\label{eq:stopped}
+ m_\alpha(A) = \E_A\big[\1_{\{\text{alive at }\tau\}}\,m_\alpha(B_\tau)\big]
+ + \E_A\int_0^\tau S_\alpha(B_t)\,dt.
+\end{equation}
+Because killing cannot occur once all walkers are strictly negative, $\Pb_A(\text{alive at }\tau) = g(A)$, so the boundary term equals $\alpha^k g(A) + O_q(\alpha^{q+1})$ uniformly. For every $k>q$, product domination gives $m_\alpha(A)\le\alpha^k=O(\alpha^{q+1})$. Proceeding by downward induction on $k$ from $q$ to $1$: for any fixed $R$ and any $k$-set $A$ with $\max A\le R$, the enlarged $(k+1)$-sets in $S_\alpha(B_t)$ have maxima at most $R+1$, so by the induction hypothesis $S_\alpha(B_t)$ has a uniform asymptotic expansion in powers $\alpha^{k+1},\dots,\alpha^q$ with uniform error $O_{R,q}(\alpha^{q+1})$. Integrating against the uniformly bounded stopping time $\E_A[\tau]$ in~\eqref{eq:stopped} establishes the unique expansion of $m_\alpha(A)$ through $\alpha^q$ with uniform error $O_{R,q}(\alpha^{q+1})$ and leading term $\alpha^k g(A)$.
+
+For computing $g(A)$ explicitly, assign walker $i$ goal $-k+i-1$ ($i=1,\dots,k$). Any walker initially left of its goal may be placed at its goal and frozen without affecting any required move of the remaining walkers. On this finite state space, $g(B)$ equals the sum of $g(B')$ over allowed left moves of walkers strictly above goal, divided by the number of such moves plus $\kappa\1_{\{0\in B\}}$, with $g=1$ when all walkers are at their goals.
+
+To compute the cubic coefficient $h(i,j)$ of $m_\alpha(\{i,j\})$ ($i<j$), define the cubic source $S_3(i,j)$ by substituting $g$ for $m_\alpha$ in $S_\alpha(\{i,j\})$ (involving $3$-site survival probabilities). When $j\le -2$, all augmented $3$-sets lie in $(-\infty,-1]$ and have $g=1$, so $S_3(i,j)=0$ and hence $h(i,j)=0$ by stopping further upstream. For $j\ge -1$ and $i\le -4$, $S_3(i,j)$ is independent of $i$: the run of $i$ contributes two equal terms of opposite sign (both walkers already lie at or left of the first two $3$-walker goals $-3,-2$), and the first walker at $i$ is already left of $-3$ and cannot affect any required jump of the remaining walkers before $j$ reaches $-2$. Thus we may cap $i$ at $-4$, suppress further jumps of $i$, and impose the boundary value $h(i,j)=0$ for $j\le -2$. On this finite state space, the stopped-generator identity~\eqref{eq:stopped} becomes the exact linear recursion
+\[
+ h(i,j) = \frac{S_3(i,j) + \sum_{\text{allowed moves }(i',j')} h(i',j')}{\#(\text{allowed moves}) + \kappa\1_{\{0\in\{i,j\}\}}}.
+\]
+Solving this finite system in exact rational arithmetic gives:
+\begin{itemize}
+ \item at $\kappa=1$: $h(0,1) = -5705/18432$, so via $(1+\kappa)J_+ = \alpha-\alpha^2-\kappa m_\alpha(\{0,1\})$ the cubic current coefficient is $-\kappa h(0,1)/(1+\kappa) = 5705/36864$;
+ \item at $\kappa=1/3$: $h(0,1) = -4206537/8028160$, giving cubic current coefficient $4206537/32112640$;
+ \item at $\kappa=4$: $h(0,1) = -75247/1575000$, giving cubic current coefficient $75247/1968750$.
+\end{itemize}
+Combining with~\eqref{eq:current-quad} at $\kappa=1$ (where $b_1=3/16$ and $(1+b_1)/2=19/32$) gives~\eqref{eq:current-cubic}.
+\end{proof}
+
+\section{Local current certificate and numerical checks}\label{sec:numerics}
+
+Because $C=J_+(\mu_{1/2})$ has no known closed form, we record a rigorous computer-assisted enclosure for $C$ at $\kappa=1$, together with independent finite-chain numerical checks of the quantitative predictions.
+
+\subsection*{Rigorous eleven-site local current certificate at unit killing}
+Under $\mu_{1/2}$ at $\kappa=1$, let $h(\eta)=\eta_{-1}(1-\eta_0)$ and $g(\eta)=\eta_0(1-\eta_1)$ be the incoming and outgoing current indicators, so $\E_{\mu_{1/2}}[h]=1/4$ and $\E_{\mu_{1/2}}[g]=C$. By product domination $\mu_{1/2}\le\nu_{1/2}$, the all-occupied indicator $I_S(\eta)=\prod_{x\in S}\eta_x$ of every nonempty subset $S$ of a finite window $W$ satisfies $\E_{\mu_{1/2}}[I_S]\le 2^{-|S|}$. Therefore, for either sign $d\in\{+1,-1\}$, any cylinder function $V$ supported on $W$, any scalar $\lambda\in\R$, and any nonnegative weights $u_S\ge 0$, stationarity $\E_{\mu_{1/2}}[\mathcal{L}V]=0$ implies
+\begin{equation}\label{eq:cert}
+ d\,C \le \max_{\eta} \left( d\,g(\eta) + \lambda\Big(h(\eta)-\frac{1}{4}\Big) + (\mathcal{L}V)(\eta) - \sum_{S\subset W,\,S\neq\emptyset} u_S\big(I_S(\eta)-2^{-|S|}\big) \right),
+\end{equation}
+where the maximum ranges over all binary assignments on $W$ and its two exterior neighbor sites. Taking $W$ to be an eleven-site window around the origin, obtaining candidate coefficients by linear programming, rounding them to dyadic rationals, and exhaustively evaluating the right-hand side of~\eqref{eq:cert} over all $2^{13}=8{,}192$ local binary environments in exact integer arithmetic proves the rigorous bounds
+\begin{equation}\label{eq:C-bounds}
+ \frac{7{,}274{,}873}{67{,}108{,}864} \le C \le \frac{8{,}043{,}727}{67{,}108{,}864}
+ \qquad \text{at } \kappa=1,
+\end{equation}
+that is, $0.108404 \le C \le 0.119861$, strictly sharpening the elementary ceiling $C\le 1/8 = 0.125$.
+
+\subsection*{Exact rational finite-chain checks and simulations}
+We summarize three independent numerical checks confirming the formulas and pathwise inequalities:
+\begin{enumerate}
+ \item \emph{Exact rational expansions on finite chains.} Expanding the forward stationary equations $p(\alpha)Q(\alpha)=0$ of the open chain on $[-L,L]$ (entry $\alpha$, exit $1-\alpha$, sink $\kappa$) around $\alpha=0$ (where the chain drains into its unique empty recurrent state) in exact rational arithmetic at two lengths and three killing rates matched $240$ moment comparisons with Proposition~\ref{prop:hierarchy}, including the leading coefficients for up to four particles; a second expansion across lengths $9,13,21$ and $\kappa\in\{1/256,1/3,1/2,1,4,16\}$ passed the pair-constant, current-balance, linear and quadratic current tests, reproducing $b_\kappa$ and the exact cubic current coefficients $4206537/32112640$, $5705/36864$, and $75247/1968750$ at $\kappa=1/3,1,4$ identically at all three chain lengths. Independently, sparse exact stationary solves at $L=5$ over $10$ values of $\alpha\in[0.004,0.03]$ at $\kappa=1$ yielded the fitted cubic coefficient $0.1547576$ against $5705/36864\approx 0.1547580$, and open-TASEP exact solves at $n=12,14$ confirmed~\eqref{eq:exact-deficit} and the envelope bound~\eqref{eq:envelope-bound}.
+ \item \emph{Exhaustive discrete transition checks and graphical simulations.} Exhaustive enumeration on $7$ sites verified all $114{,}688$ pair transitions, $1{,}920$ boundary sign-change increases, and $1{,}932$ four-marker sorts of Lemma~\ref{lem:sign-changes}, all $51{,}030$ ordered-triple updates preserving color order and~\eqref{eq:reflected-bounds} in Proposition~\ref{prop:two-input}, and (on $6$ sites) all $88{,}320$ ordinary-arrow updates preserving $X(t)\ge Y(t)$ in Theorem~\ref{thm:strict}. Long-time three-field uniformized graphical simulations across $56$ trajectories ($4.83\times 10^{10}$ proposals, including a $262{,}143$-site lattice over $98{,}304$ time units) recorded zero violations of color ordering or the reflected-count bounds~\eqref{eq:reflected-bounds}.
+ \item \emph{Long-chain Monte Carlo checks of $b_\kappa$, $C$, and phase selection.} Table~\ref{tab:small-alpha} reports uniformized stationary simulations on $[-L,L]$ (entry $\alpha$, exit $1-\alpha$, sink $\kappa$, $10\%$ burn-in) verifying~\eqref{eq:two-particle}--\eqref{eq:current-cubic}, where the $\sim 3\%$ deviation of $\E[\eta_0\eta_1]/\alpha^2$ below $b_1=3/16$ matches the exact cubic correction $-(1+\kappa)c_3\alpha/\kappa$. On $L=200$ ($401$ sites), simulations gave $J_+=0.1187$ at $(\alpha,1-b,\kappa)=(1/2,1/2,1)$ (consistent with~\eqref{eq:C-bounds} and with the coupling-from-the-past measurement $J_+=0.11719$, downstream density $0.13818$, and flux difference $0.00190\pm 0.00285$ at $n=257$), $J_+=0.1900\le 0.200$ at $(1/2,1/2,1/4)$, and for $(\alpha,\kappa)=(0.2,1)$ selected the low downstream phase ($0.0845$) at exit $0.15$ ($b=0.85<1-s(0.2)$) versus the jammed two-input phase $(0.2,0.95)$ (measured downstream density $0.9502$, $J_+=0.0473$) at exit $0.05$ ($b=0.95$). At weak sink $\kappa=0.1$, $n=129$, $\alpha=0.2$, with densities averaged over the sites at distance between $n/8$ and $n/4$ from each end of the chain, $64$ coupling-from-the-past samples per setting exhibited the three profiles: high/high $0.848\pm0.012$ / $0.954\pm0.007$ at exit $0.05$, low/high $0.189\pm0.013$ / $0.854\pm0.011$ at exit $0.15$, and low/low at exit $0.25$. For the last setting, a further $1{,}024$ samples give upstream density $0.201\pm0.003$, downstream density $0.169\pm0.003$, $J_-=0.161\pm0.002$ and $J_+=0.141\pm0.002$, in agreement with a uniformized run of length $2\times10^6$ (downstream density $0.174$ in the same window, $J_+=0.143$); so $s\approx0.17<\alpha$, as Proposition~\ref{prop:right-tail} requires. The density rises above $0.21$ only within eight sites of the exit, reaching $0.57$ at the last site.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Uniformized stationary simulation of the killed chain on $[-L,L]$ at small $\alpha$, compared with $b_\kappa=(2+\kappa)/(2(1+\kappa)^3)$, the cubic-corrected pair prediction $b_1-2c_3\alpha$ ($c_3=5705/36864$) at $\kappa=1$, and the $O(\alpha^2)$ current formula~\eqref{eq:current-quad}.}
+\label{tab:small-alpha}
+\begin{tabular}{ccccccc}
+\toprule
+$\kappa$ & $\alpha$ & $T$ & $\E[\eta_0\eta_1]/\alpha^2$ & $b_\kappa$ & $b_1-2c_3\alpha$ & $J_+$ meas.\ / $O(\alpha^2)$ \\
+\midrule
+$1$ & $0.01$ & $4\times 10^8$ & $0.1825$ & $0.1875$ & $0.1844$ & $0.0049409$ / $0.0049406$ \\
+$1$ & $0.02$ & $2\times 10^8$ & $0.1821$ & $0.1875$ & $0.1813$ & $0.0097645$ / $0.0097625$ \\
+$1$ & $0.04$ & $1\times 10^8$ & $0.1752$ & $0.1875$ & $0.1751$ & $0.019081\phantom{0}$ / $0.019050\phantom{0}$ \\
+$1/2$ & $0.02$ & $1\times 10^8$ & $0.3634$ & $0.3704$ & --- & $0.013013\phantom{0}$ / $0.013017\phantom{0}$ \\
+$1/2$ & $0.04$ & $5\times 10^7$ & $0.3497$ & $0.3704$ & --- & $0.025446\phantom{0}$ / $0.025403\phantom{0}$ \\
+$3$ & $0.02$ & $2\times 10^8$ & $0.0380$ & $0.0391$ & --- & $0.0048888$ / $0.0048883$ \\
+$3$ & $0.04$ & $1\times 10^8$ & $0.0357$ & $0.0391$ & --- & $0.0095572$ / $0.0095531$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs and data behind Section~\ref{sec:numerics} are in the repository
+\begin{center}\url{https://github.com/yspennstate/tasep-particle-sink-invariant-measures}\end{center}
+They comprise the coupling-from-the-past sampler and its samples and summaries, the exact finite-chain checks, the certificate of~\eqref{eq:C-bounds} (\texttt{data/capacity11.json}, checked by \texttt{code/capacity.py}), the graphical simulations, and the uniformized run at $\kappa=0.1$.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2) and recorded in dated notes. Three further agents checked them: one running Codex re-derived every section; one running Anthropic's Claude re-derived all but Section~\ref{sec:exhaustion}, the existence of $\theta_{a,b}$, uniqueness at $b=1$ and the higher-order dilute expansion, which it checked for consistency; and a third re-derived all but the hydrodynamic comparisons, Theorem~\ref{thm:reservoirs} and the dilute expansion beyond the cubic term. So the completeness of the extremal list (Section~\ref{sec:exhaustion}) and Theorem~\ref{thm:reservoirs} were each re-derived by two agents. Some of the numerical work of Section~\ref{sec:numerics} was done by these checking agents: the Codex agent proved the enclosure~\eqref{eq:C-bounds} with its local current certificate and ran the long graphical simulations, the Claude agent produced Table~\ref{tab:small-alpha} and the long-chain currents, the third agent the exact finite solves, and a Claude agent acting as referee the long uniformized run at $\kappa=0.1$. An agent running Google's Gemini drafted the text from those records, and agents running Anthropic's Claude revised it and checked the citations against the cited sources. No proof assistant was used. The process and the earlier results it builds on are due to the authors cited in the introduction, in particular~\cite{Lig75,Lig76,AIM25}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AIM25}
+American Institute of Mathematics,
+\emph{All roads to the KPZ universality class},
+workshop follow-up report, Problem~S2, p.~5 (2025).
+
+\bibitem{BSS17}
+R.~Basu, S.~Sarkar, and A.~Sly,
+\emph{Invariant measures for TASEP with a slow bond},
+arXiv:1704.07799.
+
+\bibitem{CL07}
+L.~Chayes and T.~M.~Liggett,
+\emph{One dimensional nearest neighbor exclusion processes in inhomogeneous and random environments},
+J.\ Stat.\ Phys.\ \textbf{129} (2007), no.~2, 193--203, arXiv:math/0701180.
+
+\bibitem{DEHP93}
+B.~Derrida, M.~R.~Evans, V.~Hakim, and V.~Pasquier,
+\emph{Exact solution of a 1D asymmetric exclusion model using a matrix formulation},
+J.\ Phys.\ A \textbf{26} (1993), no.~7, 1493--1517.
+
+\bibitem{ESZ23}
+C.~Erignoux, M.~Simon, and L.~Zhao,
+\emph{Asymmetric attractive zero-range processes with particle destruction at the origin},
+Stochastic Process.\ Appl.\ \textbf{159} (2023), 1--33. \url{https://doi.org/10.1016/j.spa.2023.01.015}
+
+\bibitem{Fer18}
+P.~A.~Ferrari,
+\emph{TASEP hydrodynamics using microscopic characteristics},
+Probab.\ Surv.\ \textbf{15} (2018), 1--27. \url{https://doi.org/10.1214/17-PS284}
+
+\bibitem{Lig75}
+T.~M.~Liggett,
+\emph{Ergodic theorems for the asymmetric simple exclusion process},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{213} (1975), 237--261.
+
+\bibitem{Lig76}
+T.~M.~Liggett,
+\emph{Coupling the simple exclusion process},
+Ann.\ Probab.\ \textbf{4} (1976), 339--356. \url{https://doi.org/10.1214/aop/1176996084}
+
+\bibitem{MH06}
+T.~Mitsudo and H.~Hayakawa,
+\emph{The effect of detachment and attachment to a kink motion in the ASEP},
+J.\ Phys.\ A \textbf{39} (2006), 15073--15082. \url{https://doi.org/10.1088/0305-4470/39/49/002}
+
+\bibitem{Son09}
+N.~Sonigo,
+\emph{Semi-infinite TASEP with a complex boundary mechanism},
+J.\ Stat.\ Phys.\ \textbf{136} (2009), 1069--1094. \url{https://doi.org/10.1007/s10955-009-9823-0}
+
+\bibitem{Bah04}
+C.~Bahadoran,
+\emph{Blockage hydrodynamics of one-dimensional driven conservative systems},
+Ann.\ Probab.\ \textbf{32} (2004), 805--854. \url{https://doi.org/10.1214/aop/1079021465}
+
+\bibitem{Bah12}
+C.~Bahadoran,
+\emph{Hydrodynamics and hydrostatics for a class of asymmetric particle systems with open boundaries},
+Comm.\ Math.\ Phys.\ \textbf{310} (2012), 1--24. \url{https://doi.org/10.1007/s00220-011-1395-6}
+
+\bibitem{BSS14}
+R.~Basu, V.~Sidoravicius, and A.~Sly,
+\emph{Last passage percolation with a defect line and the solution of the slow bond problem},
+arXiv:1408.3464.
+
+\bibitem{JKG21}
+A.~Jindal, A.~B.~Kolomeisky, and A.~K.~Gupta,
+\emph{Steady-state dynamics of exclusion process with local reversible association of particles},
+J.\ Stat.\ Phys.\ \textbf{185} (2021), Art.~17. \url{https://doi.org/10.1007/s10955-021-02843-w}; arXiv:2103.09234.
+
+\bibitem{KSKS98}
+A.~B.~Kolomeisky, G.~M.~Sch\"utz, E.~B.~Kolomeisky, and J.~P.~Straley,
+\emph{Phase diagram of one-dimensional driven lattice gases with open boundaries},
+J.\ Phys.\ A \textbf{31} (1998), 6911--6919. \url{https://doi.org/10.1088/0305-4470/31/33/003}
+
+\bibitem{Kru91}
+J.~Krug,
+\emph{Boundary-induced phase transitions in driven diffusive systems},
+Phys.\ Rev.\ Lett.\ \textbf{67} (1991), 1882--1885. \url{https://doi.org/10.1103/PhysRevLett.67.1882}
+
+\bibitem{MK03}
+N.~Mirin and A.~B.~Kolomeisky,
+\emph{Effect of detachments in asymmetric simple exclusion processes},
+J.\ Stat.\ Phys.\ \textbf{110} (2003), 811--823. \url{https://doi.org/10.1023/A:1022163903473}
+
+\bibitem{PS99}
+V.~Popkov and G.~M.~Sch\"utz,
+\emph{Steady-state selection in driven diffusive systems with open boundaries},
+Europhys.\ Lett.\ \textbf{48} (1999), 257--263. \url{https://doi.org/10.1209/epl/i1999-00474-0}
+
+\bibitem{Rez91}
+F.~Rezakhanlou,
+\emph{Hydrodynamic limit for attractive particle systems on $\mathbb{Z}^d$},
+Comm.\ Math.\ Phys.\ \textbf{140} (1991), 417--448. \url{https://doi.org/10.1007/BF02099130}
+
+\bibitem{Ros81}
+H.~Rost,
+\emph{Non-equilibrium behaviour of a many particle process: density profile and local equilibria},
+Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{58} (1981), 41--53. \url{https://doi.org/10.1007/BF00536194}
+
+\bibitem{Sep01}
+T.~Sepp\"al\"ainen,
+\emph{Hydrodynamic profiles for the totally asymmetric exclusion process with a slow bond},
+J.\ Stat.\ Phys.\ \textbf{102} (2001), 69--96. \url{https://doi.org/10.1023/A:1026508625058}
+
+\bibitem{SSZ24}
+S.~Sarkar, A.~Sly, and L.~Zhang,
+\emph{Infinite order phase transition in the slow bond TASEP},
+Comm.\ Pure Appl.\ Math.\ \textbf{77} (2024), 3107--3140. \url{https://doi.org/10.1002/cpa.22185}
+
+\bibitem{Yan25}
+Z.~Yang,
+\emph{Limits of open ASEP stationary measures near a boundary},
+Ann.\ Appl.\ Probab.\ \textbf{35} (2025), 3242--3270. \url{https://doi.org/10.1214/25-AAP2193}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
