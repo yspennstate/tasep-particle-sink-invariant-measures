@@ -1,5 +1,7 @@
 # Invariant measures of full-line TASEP with a particle sink at the origin
 
+Zenodo: [doi:10.5281/zenodo.24912813](https://doi.org/10.5281/zenodo.24912813) (all versions).
+
 Yitzchak Shmalo
 
 `main.tex` and `main.pdf` are the paper. `code/` and `data/` hold the numerical checks of Section 10.
