@@ -4,7 +4,7 @@ Zenodo: [doi:10.5281/zenodo.24912813](https://doi.org/10.5281/zenodo.24912813) (
 
 Yitzchak Shmalo
 
-`main.tex` and `main.pdf` are the paper. `code/` and `data/` hold the numerical checks of Section 10.
+`main.tex` and [`main.pdf`](main.pdf) are the paper. `code/` and `data/` hold the numerical checks of Section 10.
 
 - `code/sample_stationary.cpp`: coupling-from-the-past sampler of the finite open chain (compile with `g++ -O3 -std=c++17`). Its samples are `data/phase_samples.csv` and `data/weak_phase_samples.csv`; `python3 code/summarize_phases.py [weak]` writes `data/phase_summary.tsv` and `data/weak_phase_summary.tsv`. `code/summarize_stationary.py` summarizes `data/stationary_samples.csv`.
 - `code/check_hierarchy.py`, `code/check_discrepancies.py`, `code/check_reservoir_currents.py`, `code/perturb.py`: exact finite-chain and transition checks; outputs in `data/*_checks.txt`.
